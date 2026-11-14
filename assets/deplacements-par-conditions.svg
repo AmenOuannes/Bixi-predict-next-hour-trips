@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BIXI trips by weather and nearby road works" width="1400" height="660" viewBox="0 0 1400 660">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="100" y="38" font-family="Arial,sans-serif" font-size="23" font-weight="bold">BIXI trips by weather and nearby road works — May to August 2025</text>
+<line x1="100" y1="505.00" x2="1365" y2="505.00" stroke="#d9e1e8"/>
+<text x="88" y="510.00" text-anchor="end" font-family="Arial,sans-serif" font-size="12">0.0M</text>
+<line x1="100" y1="423.00" x2="1365" y2="423.00" stroke="#d9e1e8"/>
+<text x="88" y="428.00" text-anchor="end" font-family="Arial,sans-serif" font-size="12">1.5M</text>
+<line x1="100" y1="341.00" x2="1365" y2="341.00" stroke="#d9e1e8"/>
+<text x="88" y="346.00" text-anchor="end" font-family="Arial,sans-serif" font-size="12">3.0M</text>
+<line x1="100" y1="259.00" x2="1365" y2="259.00" stroke="#d9e1e8"/>
+<text x="88" y="264.00" text-anchor="end" font-family="Arial,sans-serif" font-size="12">4.5M</text>
+<line x1="100" y1="177.00" x2="1365" y2="177.00" stroke="#d9e1e8"/>
+<text x="88" y="182.00" text-anchor="end" font-family="Arial,sans-serif" font-size="12">6.1M</text>
+<line x1="100" y1="95.00" x2="1365" y2="95.00" stroke="#d9e1e8"/>
+<text x="88" y="100.00" text-anchor="end" font-family="Arial,sans-serif" font-size="12">7.6M</text>
+<rect x="155.43" y="285.48" width="44.28" height="219.52" fill="#087e8b"/>
+<text x="177.56" y="280.48" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">4.1M</text>
+<rect x="202.70" y="286.31" width="44.28" height="218.69" fill="#f28e2b"/>
+<text x="224.84" y="281.31" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">4.0M</text>
+<text x="179.06" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">soleil=0</text>
+<text x="179.06" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">More clouds</text>
+<text x="179.06" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">1,704,402 station-hours</text>
+<rect x="313.55" y="267.14" width="44.28" height="237.86" fill="#087e8b"/>
+<text x="335.69" y="262.14" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">4.4M</text>
+<rect x="360.82" y="268.10" width="44.28" height="236.90" fill="#f28e2b"/>
+<text x="382.96" y="263.10" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">4.4M</text>
+<text x="337.19" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">soleil=1</text>
+<text x="337.19" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">Low cloud (cldc &lt;= 2)</text>
+<text x="337.19" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">1,742,979 station-hours</text>
+<rect x="471.68" y="232.29" width="44.28" height="272.71" fill="#087e8b"/>
+<text x="493.81" y="227.29" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">5.0M</text>
+<rect x="518.95" y="234.36" width="44.28" height="270.64" fill="#f28e2b"/>
+<text x="541.09" y="229.36" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">5.0M</text>
+<text x="495.31" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">chaud=0</text>
+<text x="495.31" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">Below 24°C</text>
+<text x="495.31" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">2,521,533 station-hours</text>
+<rect x="629.80" y="320.33" width="44.28" height="184.67" fill="#087e8b"/>
+<text x="651.94" y="315.33" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">3.4M</text>
+<rect x="677.08" y="320.05" width="44.28" height="184.95" fill="#f28e2b"/>
+<text x="699.21" y="315.05" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">3.4M</text>
+<text x="653.44" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">chaud=1</text>
+<text x="653.44" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">At least 24°C</text>
+<text x="653.44" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">925,848 station-hours</text>
+<rect x="787.92" y="95.00" width="44.28" height="410.00" fill="#087e8b"/>
+<text x="810.06" y="90.00" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">7.6M</text>
+<rect x="835.20" y="96.13" width="44.28" height="408.87" fill="#f28e2b"/>
+<text x="857.34" y="91.13" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">7.6M</text>
+<text x="811.56" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">pluie=0</text>
+<text x="811.56" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">No precipitation</text>
+<text x="811.56" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">2,990,302 station-hours</text>
+<rect x="946.05" y="457.62" width="44.28" height="47.38" fill="#087e8b"/>
+<text x="968.19" y="452.62" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">0.9M</text>
+<rect x="993.33" y="458.28" width="44.28" height="46.72" fill="#f28e2b"/>
+<text x="1015.46" y="453.28" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">0.9M</text>
+<text x="969.69" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">pluie=1</text>
+<text x="969.69" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">Precipitation &gt; 0 mm</text>
+<text x="969.69" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">457,079 station-hours</text>
+<rect x="1104.17" y="329.29" width="44.28" height="175.71" fill="#087e8b"/>
+<text x="1126.31" y="324.29" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">3.2M</text>
+<rect x="1151.45" y="338.02" width="44.28" height="166.98" fill="#f28e2b"/>
+<text x="1173.59" y="333.02" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">3.1M</text>
+<text x="1127.81" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">travaux=0</text>
+<text x="1127.81" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">No active works within 2 km</text>
+<text x="1127.81" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">1,893,922 station-hours</text>
+<rect x="1262.30" y="223.32" width="44.28" height="281.68" fill="#087e8b"/>
+<text x="1284.44" y="218.32" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">5.2M</text>
+<rect x="1309.58" y="216.39" width="44.28" height="288.61" fill="#f28e2b"/>
+<text x="1331.71" y="211.39" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">5.3M</text>
+<text x="1285.94" y="528" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">travaux=1</text>
+<text x="1285.94" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">Active works within 2 km</text>
+<text x="1285.94" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">1,556,966 station-hours</text>
+<rect x="615.0" y="619" width="14" height="14" fill="#087e8b"/>
+<text x="636.0" y="632" font-family="Arial,sans-serif" font-size="12">Departures</text>
+<rect x="765.0" y="619" width="14" height="14" fill="#f28e2b"/>
+<text x="786.0" y="632" font-family="Arial,sans-serif" font-size="12">Arrivals</text>
+</svg>
