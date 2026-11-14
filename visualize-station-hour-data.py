@@ -11,6 +11,7 @@ from typing import Iterator
 
 
 DATA_FILE = Path(__file__).parent / "datasets/bixi-stations-heures-mai-aout-2025.csv"
+WEATHER_FILE = Path(__file__).parent / "datasets/meteo-montreal-2025-05-01_2025-08-31.csv"
 ASSETS_DIR = Path(__file__).parent / "assets"
 REQUIRED_COLUMNS = {
     "station", "arrondissement", "heure",
@@ -21,7 +22,7 @@ REQUIRED_COLUMNS = {
 WEATHER_FEATURES = ("soleil", "chaud", "pluie")
 CONDITION_LABELS = {
     "soleil": {"0": "More clouds", "1": "Low cloud (cldc <= 2)"},
-    "chaud": {"0": "Below 24°C", "1": "At least 24°C"},
+    "chaud": {"0": "Below median temp", "1": "At or above median temp"},
     "pluie": {"0": "No precipitation", "1": "Precipitation > 0 mm"},
     "travaux": {"0": "No active works within 2 km", "1": "Active works within 2 km"},
 }
@@ -159,7 +160,29 @@ def filter_hour(series: list[tuple[str, float]], day: str) -> list[tuple[str, fl
     return [(hour, value) for hour, value in series if hour.startswith(day + "T")]
 
 
-def write_condition_bar_chart(condition_totals: dict[str, dict[str, list[int]]], output: Path) -> None:
+def median_temperature(csv_path: Path) -> float:
+    """Return the median available temperature for the analysis period."""
+    temperatures = []
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source)
+        if "temp" not in (reader.fieldnames or []):
+            raise ValueError(f"Colonne météo manquante : temp dans {csv_path}")
+        for row in reader:
+            if row["temp"]:
+                temperatures.append(float(row["temp"]))
+    if not temperatures:
+        raise ValueError(f"Aucune température disponible dans {csv_path}")
+    temperatures.sort()
+    middle = len(temperatures) // 2
+    if len(temperatures) % 2:
+        return temperatures[middle]
+    return (temperatures[middle - 1] + temperatures[middle]) / 2
+
+
+def write_condition_bar_chart(
+    condition_totals: dict[str, dict[str, list[int]]], output: Path,
+    hot_threshold: float,
+) -> None:
     """Write departure and arrival totals by weather and nearby-work flags."""
     width, height = 1400, 660
     left, right, top, bottom = 100, 35, 95, 155
@@ -167,6 +190,10 @@ def write_condition_bar_chart(condition_totals: dict[str, dict[str, list[int]]],
     values = [count for feature in condition_totals.values() for category in feature.values() for count in category[1:3]]
     maximum = max(values, default=0) or 1
     categories = tuple(condition_totals)
+    hot_labels = {
+        "0": f"Below median ({hot_threshold:.1f}°C)",
+        "1": f"At/above median ({hot_threshold:.1f}°C)",
+    }
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BIXI trips by weather and nearby road works" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
@@ -194,7 +221,8 @@ def write_condition_bar_chart(condition_totals: dict[str, dict[str, list[int]]],
                 parts.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{bar_width:.2f}" height="{bar_height:.2f}" fill="{color}"/>')
                 parts.append(f'<text x="{x+bar_width/2:.2f}" y="{max(top-6,y-5):.2f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">{count/1_000_000:.1f}M</text>')
             parts.append(f'<text x="{center:.2f}" y="{height-bottom+23}" text-anchor="middle" font-family="Arial,sans-serif" font-size="13">{feature}={value}</text>')
-            parts.append(f'<text x="{center:.2f}" y="{height-bottom+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">{html.escape(CONDITION_LABELS[feature][value])}</text>')
+            label = hot_labels[value] if feature == "chaud" else CONDITION_LABELS[feature][value]
+            parts.append(f'<text x="{center:.2f}" y="{height-bottom+43}" text-anchor="middle" font-family="Arial,sans-serif" font-size="10">{html.escape(label)}</text>')
             parts.append(f'<text x="{center:.2f}" y="{height-bottom+60}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9">{records:,} station-hours</text>')
 
     legend_y = height - 28
@@ -228,7 +256,7 @@ def create_charts(csv_path: Path, assets_dir: Path = ASSETS_DIR) -> list[Path]:
         write_line_chart(series, path, title, axis_label)
         paths.append(path)
     conditions_path = assets_dir / "deplacements-par-conditions.svg"
-    write_condition_bar_chart(condition_totals, conditions_path)
+    write_condition_bar_chart(condition_totals, conditions_path, median_temperature(WEATHER_FILE))
     paths.append(conditions_path)
     return paths
 

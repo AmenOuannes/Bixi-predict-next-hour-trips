@@ -6,6 +6,7 @@ import csv
 import gzip
 import io
 import os
+import statistics
 import tempfile
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
@@ -160,18 +161,19 @@ def filter_metro(directory: Path) -> tuple[Path, int]:
     return destination, count
 
 
-def weather_flags(row: dict[str, str]) -> tuple[str, str, str]:
+def weather_flags(row: dict[str, str], hot_threshold: float) -> tuple[str, str, str]:
     precipitation, clouds, temperature = row["prcp"], row["cldc"], row["temp"]
     return (
         str(int(float(precipitation) > 0)) if precipitation else "",
         str(int(float(clouds) <= 2)) if clouds else "",
-        str(int(float(temperature) >= 24)) if temperature else "",
+        str(int(float(temperature) >= hot_threshold)) if temperature else "",
     )
 
 
-def filter_weather(destination: Path) -> int:
-    """Fetch the Meteostat hourly gzip CSV and keep May–August 2025."""
-    count = 0
+def filter_weather(destination: Path) -> tuple[int, float]:
+    """Fetch hourly weather and flag hot hours at the period median temperature."""
+    period_rows = []
+    temperatures = []
     with urlopen(WEATHER_URL, timeout=30) as response:
         with gzip.GzipFile(fileobj=response) as compressed:
             with io.TextIOWrapper(compressed, encoding="utf-8-sig", newline="") as text:
@@ -179,26 +181,33 @@ def filter_weather(destination: Path) -> int:
                 missing = WEATHER_COLUMNS - set(reader.fieldnames or [])
                 if missing:
                     raise ValueError(f"Colonnes météo manquantes : {', '.join(sorted(missing))}")
-                with atomic_output(destination) as output_file:
-                    writer = csv.DictWriter(output_file, fieldnames=[*reader.fieldnames, *WEATHER_FLAGS])
-                    writer.writeheader()
-                    for row in reader:
-                        try:
-                            instant = datetime(
-                                int(row["year"]), int(row["month"]),
-                                int(row["day"]), int(row["hour"]), tzinfo=timezone.utc,
-                            )
-                        except (TypeError, ValueError):
-                            continue
-                        if not (PERIOD_START <= instant < PERIOD_END):
-                            continue
-                        row.update(zip(WEATHER_FLAGS, weather_flags(row)))
-                        writer.writerow(row)
-                        count += 1
-    return count
+                for row in reader:
+                    try:
+                        instant = datetime(
+                            int(row["year"]), int(row["month"]),
+                            int(row["day"]), int(row["hour"]), tzinfo=timezone.utc,
+                        )
+                    except (TypeError, ValueError):
+                        continue
+                    if not (PERIOD_START <= instant < PERIOD_END):
+                        continue
+                    period_rows.append(row)
+                    if row["temp"]:
+                        temperatures.append(float(row["temp"]))
+
+    if not temperatures:
+        raise ValueError("Aucune température disponible pour calculer la médiane de la période.")
+    hot_threshold = statistics.median(temperatures)
+    with atomic_output(destination) as output_file:
+        writer = csv.DictWriter(output_file, fieldnames=[*reader.fieldnames, *WEATHER_FLAGS])
+        writer.writeheader()
+        for row in period_rows:
+            row.update(zip(WEATHER_FLAGS, weather_flags(row, hot_threshold)))
+            writer.writerow(row)
+    return len(period_rows), hot_threshold
 
 
-def run(directory: Path, bixi_source: Path | None = None) -> list[tuple[Path, int]]:
+def run(directory: Path, bixi_source: Path | None = None) -> tuple[list[tuple[Path, int]], float]:
     """Create every filtered CSV used by the 2025 hourly dataset."""
     bixi_source = bixi_source or next(
         (path for path in sorted(directory.glob("DonneesOuvertes*.csv")) if OUTPUT_MARKER not in path.stem),
@@ -217,14 +226,14 @@ def run(directory: Path, bixi_source: Path | None = None) -> list[tuple[Path, in
     impacts_count = filter_impacts(impacts_source, impacts_destination, work_ids)
     metro_destination, metro_count = filter_metro(directory)
     weather_destination = directory / f"meteo-montreal-{PERIOD_LABEL}.csv"
-    weather_count = filter_weather(weather_destination)
+    weather_count, hot_threshold = filter_weather(weather_destination)
     return [
         (bixi_destination, bixi_count),
         (works_destination, works_count),
         (impacts_destination, impacts_count),
         (metro_destination, metro_count),
         (weather_destination, weather_count),
-    ]
+    ], hot_threshold
 
 
 def main() -> None:
@@ -240,13 +249,23 @@ def main() -> None:
         "--bixi-source", type=Path,
         help="CSV BIXI source; par défaut, le CSV de période existant.",
     )
+    parser.add_argument(
+        "--weather-only", action="store_true",
+        help="Régénère uniquement le CSV météo, sans toucher aux autres fichiers.",
+    )
     args = parser.parse_args()
     try:
-        results = run(args.directory, args.bixi_source)
+        if args.weather_only:
+            weather_path = args.directory / f"meteo-montreal-{PERIOD_LABEL}.csv"
+            count, threshold = filter_weather(weather_path)
+            results = [(weather_path, count)]
+        else:
+            results, threshold = run(args.directory, args.bixi_source)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     for path, count in results:
         print(f"{path}: {count:,} lignes conservées")
+    print(f"Seuil chaud = médiane des températures disponibles : {threshold:.1f} °C; chaud=1 si temp >= seuil.")
 
 
 if __name__ == "__main__":
