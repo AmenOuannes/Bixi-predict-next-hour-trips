@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prépare les comptes de trajets BIXI par station et heure locale."""
 
+import argparse
 import csv
 import os
 import tempfile
@@ -153,7 +154,7 @@ def write_hourly_csv(
             prefix=f".{output.name}.", suffix=".tmp", delete=False,
         ) as temporary_file:
             temporary_path = Path(temporary_file.name)
-            writer = csv.writer(temporary_file)
+            writer = csv.writer(temporary_file, lineterminator="\n")
             writer.writerow((
                 "station", "arrondissement", "heure",
                 "arrivees_heure_precedente", "departs_heure_precedente",
@@ -194,7 +195,11 @@ def write_hourly_csv(
     return written
 
 
-if __name__ == "__main__":
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Crée le CSV BIXI horaire de mai à août 2025."
+    )
+    parser.parse_args()
     positions = {}
     counts = count_trips_by_hour(TRIPS_FILE, positions)
     rows = write_hourly_csv(
@@ -203,3 +208,7 @@ if __name__ == "__main__":
     )
     print(f"{rows:,} lignes station–heure écrites dans {OUTPUT_FILE}")
     print("Première heure : comptes précédents inconnus (cellules vides).")
+
+
+if __name__ == "__main__":
+    main()
