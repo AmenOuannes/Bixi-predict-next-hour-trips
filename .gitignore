@@ -1,1 +1,6 @@
 __pycache__
+
+# Ignore raw and intermediate datasets. Keep the final cleaned dataset in Git LFS.
+/datasets/*
+!/datasets/README.md
+!/datasets/bixi-stations-heures-mai-aout-2025.csv
