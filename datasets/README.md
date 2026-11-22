@@ -77,6 +77,57 @@ delay, partial service interruption, or station-closure records. Exclude
 unrelated customer and security incidents. Keep this feature separate from
 road-work data.
 
+## Build sequence data for RNN and LSTM models
+
+Run after building the hourly data:
+
+```sh
+python3 build-sequence-dataset.py --window 24
+```
+
+`--window n` sets the number of input hours. The default is 24. The command
+creates `bixi-sequences-fenetre-24h.csv` (the name uses the window value). Each row
+contains `n` consecutive hours from one station and the arrivals and departures
+of the next hour. The original hourly CSV does not change. The script stops if a
+station has a gap in its hours.
+
+| Column | Meaning |
+| --- | --- |
+| `sample_id` | Row number, used to match X and y rows. |
+| `station`, `arrondissement`, `heure_cible` | Station and the hour to predict. |
+| `<feature>_t-<lag>` | Input features, oldest hour first. `t-0` is the hour just before the target. |
+| `arrivees_suivante`, `departs_suivante` | Targets: counts in the target hour. |
+
+Features per hour: `arrivees`, `departs`, `pluie`, `soleil`, `chaud`,
+`travaux`, and `meteo_manquante`. Missing weather becomes 0 and sets
+`meteo_manquante` to 1. The previous-hour count columns are not repeated.
+With `--window 24`, the file has 3,422,832 rows.
+
+## Split sequence data
+
+```sh
+python3 split-sequence-dataset.py --train 70 --val 15 --test 15 --pickle datasets/bixi-sequences-fenetre-24h-split.pkl
+```
+
+The split is chronological by target hour, from oldest to newest. All stations
+with the same target hour go to the same split. The script drops `n` target
+hours at each boundary, so no input window overlaps another split. The
+percentages must be positive and total 100. The default is 70/15/15.
+
+The script writes `X_train.csv`, `y_train.csv`, `X_val.csv`, `y_val.csv`,
+`X_test.csv`, and `y_test.csv` to `<sequence file name>-split/`. Matching X and
+y rows share the same `sample_id`. With `--window 24` and 70/15/15, the splits
+have 2,396,450, 485,135, and 485,135 samples. The dropped boundary samples are
+not written.
+
+`--pickle PATH` is optional. It needs NumPy. It writes one dict with `float32`
+arrays: `X_train`, `X_val`, and `X_test` with shape `(samples, window, 7)`;
+`y_*` with shape `(samples, 2)`; `ids_*` with the `sample_id` values; and
+`feature_names`, `target_names`, and `window`. The file is about 2.2 GB for
+`--window 24` and needs about the same amount of RAM to load.
+
+Features are not scaled. Fit any scaler on the training data only.
+
 ## Current output counts
 
 The current filtered files contain 8,457,981 BIXI trips, 60 work records,
