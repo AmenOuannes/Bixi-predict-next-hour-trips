@@ -1,0 +1,158 @@
+{
+  "departs_cette_heure": {
+    "naif_meme_heure_semaine_precedente": {
+      "MAE_trajets": 1.6507560915036288,
+      "RMSE_trajets": 3.306749755537763,
+      "a_un_trajet_ou_moins_pct": 66.63700249271042,
+      "exactitude_apres_arrondi_pct": 46.11675266977566
+    },
+    "avec_meteo_config_01": {
+      "MAE_trajets": 1.3771506379221958,
+      "RMSE_trajets": 2.5175098312127386,
+      "a_un_trajet_ou_moins_pct": 62.46343718093767,
+      "exactitude_apres_arrondi_pct": 46.260359465400995,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_02": {
+      "MAE_trajets": 1.3806779025799703,
+      "RMSE_trajets": 2.5278155163635767,
+      "a_un_trajet_ou_moins_pct": 62.44101658434283,
+      "exactitude_apres_arrondi_pct": 46.42328246732342,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_03": {
+      "MAE_trajets": 1.4161658236557286,
+      "RMSE_trajets": 2.5838262581174263,
+      "a_un_trajet_ou_moins_pct": 61.28031954524131,
+      "exactitude_apres_arrondi_pct": 45.133120855064064,
+      "hyperparametres": "{\"foret__n_estimators\": 50, \"foret__min_samples_split\": 6, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 10, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_04": {
+      "MAE_trajets": 1.98681437087677,
+      "RMSE_trajets": 3.3470322981752543,
+      "a_un_trajet_ou_moins_pct": 34.018483769787615,
+      "exactitude_apres_arrondi_pct": 11.785645299263225,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": \"sqrt\", \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_05": {
+      "MAE_trajets": 2.840866292850511,
+      "RMSE_trajets": 4.584255992027642,
+      "a_un_trajet_ou_moins_pct": 14.275136363218262,
+      "exactitude_apres_arrondi_pct": 8.340921842950044,
+      "hyperparametres": "{\"foret__n_estimators\": 60, \"foret__min_samples_split\": 2, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": \"log2\", \"foret__max_depth\": 5, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_01": {
+      "MAE_trajets": 1.3761869931845367,
+      "RMSE_trajets": 2.5135921438889297,
+      "a_un_trajet_ou_moins_pct": 62.43239327796021,
+      "exactitude_apres_arrondi_pct": 46.26645326857805,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_02": {
+      "MAE_trajets": 1.3790313645531085,
+      "RMSE_trajets": 2.5216321592903923,
+      "a_un_trajet_ou_moins_pct": 62.45676849066844,
+      "exactitude_apres_arrondi_pct": 46.54193916314836,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_03": {
+      "MAE_trajets": 1.416486884230182,
+      "RMSE_trajets": 2.5829660763086966,
+      "a_un_trajet_ou_moins_pct": 61.143496417303645,
+      "exactitude_apres_arrondi_pct": 45.3742285015223,
+      "hyperparametres": "{\"foret__n_estimators\": 50, \"foret__min_samples_split\": 6, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 10, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_04": {
+      "MAE_trajets": 2.021138764455925,
+      "RMSE_trajets": 3.4217502385031358,
+      "a_un_trajet_ou_moins_pct": 29.519417386425307,
+      "exactitude_apres_arrondi_pct": 11.61467387805035,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": \"sqrt\", \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_05": {
+      "MAE_trajets": 2.8910186287364503,
+      "RMSE_trajets": 4.645561565212695,
+      "a_un_trajet_ou_moins_pct": 14.194652170313752,
+      "exactitude_apres_arrondi_pct": 8.249514795294203,
+      "hyperparametres": "{\"foret__n_estimators\": 60, \"foret__min_samples_split\": 2, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": \"log2\", \"foret__max_depth\": 5, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    }
+  },
+  "arrivees_cette_heure": {
+    "naif_meme_heure_semaine_precedente": {
+      "MAE_trajets": 1.6143599896980234,
+      "RMSE_trajets": 3.247390999604611,
+      "a_un_trajet_ou_moins_pct": 66.99895140594387,
+      "exactitude_apres_arrondi_pct": 45.38101216920997
+    },
+    "avec_meteo_config_01": {
+      "MAE_trajets": 1.4057076987305765,
+      "RMSE_trajets": 2.5343774237598407,
+      "a_un_trajet_ou_moins_pct": 61.98237166220554,
+      "exactitude_apres_arrondi_pct": 45.540140916324034,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_02": {
+      "MAE_trajets": 1.409013034256843,
+      "RMSE_trajets": 2.5371470528506137,
+      "a_un_trajet_ou_moins_pct": 61.9316666206757,
+      "exactitude_apres_arrondi_pct": 45.63407746718545,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_03": {
+      "MAE_trajets": 1.4432215553873116,
+      "RMSE_trajets": 2.5986916949438545,
+      "a_un_trajet_ou_moins_pct": 60.9361921318653,
+      "exactitude_apres_arrondi_pct": 44.74461215817214,
+      "hyperparametres": "{\"foret__n_estimators\": 50, \"foret__min_samples_split\": 6, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 10, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_04": {
+      "MAE_trajets": 1.9873162483161182,
+      "RMSE_trajets": 3.425397872304403,
+      "a_un_trajet_ou_moins_pct": 34.98187955885464,
+      "exactitude_apres_arrondi_pct": 12.421470423208882,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": \"sqrt\", \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "avec_meteo_config_05": {
+      "MAE_trajets": 2.815549503172295,
+      "RMSE_trajets": 4.595139498068274,
+      "a_un_trajet_ou_moins_pct": 14.60466164445303,
+      "exactitude_apres_arrondi_pct": 8.605714837605895,
+      "hyperparametres": "{\"foret__n_estimators\": 60, \"foret__min_samples_split\": 2, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": \"log2\", \"foret__max_depth\": 5, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_01": {
+      "MAE_trajets": 1.402310034382434,
+      "RMSE_trajets": 2.5231121967214274,
+      "a_un_trajet_ou_moins_pct": 61.92879218521482,
+      "exactitude_apres_arrondi_pct": 45.53025285833862,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_02": {
+      "MAE_trajets": 1.40603774814068,
+      "RMSE_trajets": 2.532440978532953,
+      "a_un_trajet_ou_moins_pct": 61.91177552728644,
+      "exactitude_apres_arrondi_pct": 45.768486069335985,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_03": {
+      "MAE_trajets": 1.4437493056678465,
+      "RMSE_trajets": 2.600794904851098,
+      "a_un_trajet_ou_moins_pct": 60.82845829079169,
+      "exactitude_apres_arrondi_pct": 44.57904467562571,
+      "hyperparametres": "{\"foret__n_estimators\": 50, \"foret__min_samples_split\": 6, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": 0.5, \"foret__max_depth\": 10, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_04": {
+      "MAE_trajets": 2.030253407514319,
+      "RMSE_trajets": 3.4827153912878352,
+      "a_un_trajet_ou_moins_pct": 32.49917216258727,
+      "exactitude_apres_arrondi_pct": 11.78001140575991,
+      "hyperparametres": "{\"foret__n_estimators\": 40, \"foret__min_samples_split\": 10, \"foret__min_samples_leaf\": 1, \"foret__max_samples\": 0.1, \"foret__max_features\": \"sqrt\", \"foret__max_depth\": 15, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    },
+    "sans_meteo_config_05": {
+      "MAE_trajets": 2.8564713770477534,
+      "RMSE_trajets": 4.643517930234707,
+      "a_un_trajet_ou_moins_pct": 14.54234388366125,
+      "exactitude_apres_arrondi_pct": 8.45693405815098,
+      "hyperparametres": "{\"foret__n_estimators\": 60, \"foret__min_samples_split\": 2, \"foret__min_samples_leaf\": 3, \"foret__max_samples\": 0.1, \"foret__max_features\": \"log2\", \"foret__max_depth\": 5, \"foret__criterion\": \"squared_error\", \"foret__bootstrap\": true}"
+    }
+  }
+}
