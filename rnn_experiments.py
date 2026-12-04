@@ -98,6 +98,8 @@ def select_window(data: SplitData, window: int) -> SplitData:
         target_names=data.target_names,
         window=window,
         source_fingerprint=data.source_fingerprint,
+        C=data.C,
+        context_names=data.context_names,
     )
 
 
