@@ -100,9 +100,11 @@ class ContextEncoder:
 
 @dataclass(frozen=True)
 class RNNConfig:
-    """Training settings that can be adjusted from a notebook."""
+    """Model and training settings that can be adjusted per experiment."""
 
     hidden_size: int = 32
+    num_layers: int = 1
+    dropout: float = 0.0
     batch_size: int = 256
     learning_rate: float = 1e-3
     epochs: int = 10
@@ -114,6 +116,10 @@ class RNNConfig:
             raise ValueError(f"cell must be one of {tuple(CELLS)}.")
         if self.hidden_size < 1:
             raise ValueError("hidden_size must be at least 1.")
+        if self.num_layers < 1:
+            raise ValueError("num_layers must be at least 1.")
+        if not 0.0 <= self.dropout < 1.0:
+            raise ValueError("dropout must be in the range [0, 1).")
         if self.batch_size < 1:
             raise ValueError("batch_size must be at least 1.")
         if self.learning_rate <= 0:
@@ -125,7 +131,7 @@ class RNNConfig:
 
 
 class BixiRNN(nn.Module):
-    """One-layer recurrent network (vanilla RNN or LSTM) with one output for each next-hour count.
+    """Configurable recurrent network (vanilla RNN or LSTM) with one output for each next-hour count.
 
     With ``context_size > 0``, the output layer also receives target-hour variables
     (calendar, weather...) next to the recurrent summary of the past window.
@@ -141,8 +147,9 @@ class BixiRNN(nn.Module):
         self.rnn = CELLS[config.cell](
             input_size=input_size,
             hidden_size=config.hidden_size,
-            num_layers=1,
+            num_layers=config.num_layers,
             batch_first=True,
+            dropout=config.dropout if config.num_layers > 1 else 0.0,
         )
         head_input = config.hidden_size + context_size
         if config.head_hidden:

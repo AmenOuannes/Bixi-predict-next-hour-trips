@@ -29,6 +29,7 @@ class SplitData:
     feature_names: tuple[str, ...]
     target_names: tuple[str, ...]
     window: int
+    source_fingerprint: str | None = None
     # Target-hour variables (one vector per sample); shape (samples, 0) for older splits.
     C: np.ndarray | None = None
     context_names: tuple[str, ...] = ()
@@ -135,6 +136,7 @@ def _load_cached_split(
     feature_names: tuple[str, ...],
     window: int,
     context_names: tuple[str, ...],
+    fingerprint: str,
 ):
     """Load a matching cache when all arrays have the expected schema."""
     if not x_path.exists() or not y_path.exists() or not c_path.exists():
@@ -162,6 +164,7 @@ def _load_cached_split(
         window=window,
         C=c_map,
         context_names=context_names,
+        source_fingerprint=fingerprint,
     )
 
 
@@ -194,7 +197,9 @@ def load_split(
     x_path_out = cache_dir / f"X_{split}_{fingerprint}.npy"
     y_path_out = cache_dir / f"y_{split}_{fingerprint}.npy"
     c_path_out = cache_dir / f"C_{split}_{fingerprint}.npy"
-    cached = _load_cached_split(x_path_out, y_path_out, c_path_out, feature_names, window, context_names)
+    cached = _load_cached_split(
+        x_path_out, y_path_out, c_path_out, feature_names, window, context_names, fingerprint
+    )
     if cached is not None:
         return cached
 
@@ -265,4 +270,5 @@ def load_split(
         window=window,
         C=np.load(c_path_out, mmap_mode="r"),
         context_names=context_names,
+        source_fingerprint=fingerprint,
     )

@@ -185,6 +185,39 @@ In the hourly dataset, 5.1% of rows have at least one work site within 500 m
 a nearby metro interruption. During those hours, departures are 10% above the
 average for the same station, hour, and day type.
 
+## Compare vanilla RNN configurations
+
+Run from the repository root after creating the 24-hour splits:
+
+```sh
+python3 compare_rnn.py --epochs 10
+```
+
+The search uses the same chronological training and validation rows for each candidate. It compares 6, 12, and 24-hour suffix windows; then hidden sizes 16, 32, and 64 with one or two vanilla RNN layers for the best window; then learning rates `0.0003`, `0.001`, and `0.003` for the best architecture. Each candidate has the same batch size, epoch budget, and seed. Candidate checkpoints are selected by mean validation MAE in trip-count units. The test split is not loaded by the comparison command.
+
+JSON metrics and model checkpoints are saved under `results/rnn-optimise/` (ignored by Git). Each JSON record contains the configuration, seed, device, selected epoch, validation metrics, persistence-baseline metrics, learning curves, and training time. Re-run with the same settings to replace that configuration's result. Use `--window`, `--hidden-size`, `--layers`, and `--learning-rate` to change the search candidates. Lower `--epochs` only for a smoke run; do not use smoke-run results to rank final candidates.
+
+Progress is printed with timestamps and appended to `results/rnn-optimise/training.log`. Logs show split loading, each stage and candidate, epoch and batch progress, validation MAE, elapsed time, estimated time remaining, and saved result paths. Use `tail -f results/rnn-optimise/training.log` in a second terminal to watch progress. Use `--log-file PATH` to select a different log file. `--quiet` disables console logs but keeps the file log.
+
+The notebook `notebooks/train_rnn.ipynb` displays saved experiment comparisons. A previous test result has already been viewed, so use validation results for selection and treat any new test comparison as exploratory.
+
+## Evaluate and visualize saved RNN runs
+
+The previous test split was already viewed. For an all-checkpoint descriptive test comparison, explicitly confirm test reuse:
+
+```sh
+python3 visualize_rnn_results.py --evaluate-test-all
+```
+
+The script evaluates every saved checkpoint whose recorded train and validation CSV fingerprints match the current split files. It calculates the repeat-last-hour baseline and writes a CSV and JSON report plus SVG charts in `assets/`: raw within-±1% accuracy, test MAE, test exact/within-±1 rates, training/validation log-MSE, validation MAE, and validation-versus-test MAE. The full metric table remains in CSV and JSON. The test set is not used to select a model; do not treat these scores as unbiased confirmation.
+
+To regenerate all SVGs from an existing evaluation report, without loading test data or running models again:
+
+```sh
+python3 visualize_rnn_results.py \
+  --from-evaluation results/rnn-optimise/visualization/test-evaluation-c73c1cf6579f.json
+```
+
 ## Visualize hourly data
 
 Run from the repository root:
