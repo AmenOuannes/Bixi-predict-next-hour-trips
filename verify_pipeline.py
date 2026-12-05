@@ -10,6 +10,7 @@ Checks:
   - determinism: the same features give the same groups twice;
   - cluster drift: share of each group per split, compared with the train split;
   - cluster stability: agreement (adjusted Rand index) with a refit on another seed and with a refit on the split;
+  - group separation: mean actual next-hour net flow (departures - arrivals) of each group;
   - edge cases: zero-activity windows, sustained net departures, missing forecast weather.
 
 Usage:
@@ -48,7 +49,8 @@ def evaluate_split(hourly, split, frozen):
         features.append(cluster_features(window, pred, context[:, HOUR_COLUMN]))
     features, predicted = np.concatenate(features), np.concatenate(predicted)
     mae = np.abs(predicted - samples.y).mean(axis=0)
-    return features, {"mae_arrivees": float(mae[0]), "mae_departs": float(mae[1])}, samples.context[:, -1] == 1
+    return (features, {"mae_arrivees": float(mae[0]), "mae_departs": float(mae[1])},
+            samples.context[:, -1] == 1, samples.y[:, 1] - samples.y[:, 0])
 
 
 def refit_agreement(model, features, seed):
@@ -70,7 +72,7 @@ def main() -> None:
     report = {"checkpoint_sha256": digest, "k": int(model["kmeans"].n_clusters), "splits": {}}
 
     for split in ("train", "val", "test"):
-        features, mae, missing = evaluate_split(hourly, split, frozen)
+        features, mae, missing, actual_net = evaluate_split(hourly, split, frozen)
         result = predict_availability(model, features)
         again = predict_availability(model, features)
         net = features[:, [names.index(n) for n in NET_FEATURES]]
@@ -82,6 +84,12 @@ def main() -> None:
             "group_share_pct": (result.groupe.value_counts(normalize=True) * 100).round(2).to_dict(),
             "answer_yes_pct": round(float(result.velo_disponible.mean() * 100), 2),
             "uncertain_pct": round(float(result.incertain.mean() * 100), 2),
+            # Label-free check: do the groups separate the ACTUAL next-hour net flow (departures - arrivals)?
+            "actual_next_hour_net_flow_by_group": {
+                group: {"mean": round(float(actual_net[result.groupe == group].mean()), 3),
+                        "share_net_positive_pct": round(float((actual_net[result.groupe == group] > 0).mean() * 100), 2)}
+                for group in ("possibly_empty", "uncertain", "likely_available")
+            },
             "refit_ari_other_seed": round(refit_agreement(model, features, SEED + 1), 3),
             "edge_cases": {
                 "zero_activity_24h_pct_of_rows": round(float(zero_activity.mean() * 100), 2),

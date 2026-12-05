@@ -14,6 +14,20 @@
       },
       "answer_yes_pct": 81.9,
       "uncertain_pct": 64.3,
+      "actual_next_hour_net_flow_by_group": {
+        "possibly_empty": {
+          "mean": 1.15,
+          "share_net_positive_pct": 51.83
+        },
+        "uncertain": {
+          "mean": -0.02,
+          "share_net_positive_pct": 13.89
+        },
+        "likely_available": {
+          "mean": -1.051,
+          "share_net_positive_pct": 34.18
+        }
+      },
       "refit_ari_other_seed": 0.563,
       "edge_cases": {
         "zero_activity_24h_pct_of_rows": 18.47,
@@ -36,6 +50,20 @@
       },
       "answer_yes_pct": 80.02,
       "uncertain_pct": 59.66,
+      "actual_next_hour_net_flow_by_group": {
+        "possibly_empty": {
+          "mean": 1.217,
+          "share_net_positive_pct": 52.02
+        },
+        "uncertain": {
+          "mean": -0.022,
+          "share_net_positive_pct": 14.8
+        },
+        "likely_available": {
+          "mean": -1.078,
+          "share_net_positive_pct": 34.75
+        }
+      },
       "refit_ari_other_seed": 0.638,
       "edge_cases": {
         "zero_activity_24h_pct_of_rows": 14.43,
@@ -58,6 +86,20 @@
       },
       "answer_yes_pct": 81.06,
       "uncertain_pct": 61.85,
+      "actual_next_hour_net_flow_by_group": {
+        "possibly_empty": {
+          "mean": 1.131,
+          "share_net_positive_pct": 51.43
+        },
+        "uncertain": {
+          "mean": -0.02,
+          "share_net_positive_pct": 14.49
+        },
+        "likely_available": {
+          "mean": -1.023,
+          "share_net_positive_pct": 34.01
+        }
+      },
       "refit_ari_other_seed": 0.466,
       "edge_cases": {
         "zero_activity_24h_pct_of_rows": 14.28,

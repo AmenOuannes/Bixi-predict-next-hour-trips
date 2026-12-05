@@ -73,7 +73,7 @@ def load_hourly(path: Path = HOURLY_FILE) -> Hourly:
 
     return Hourly(
         hours=list(hours),
-        stations=stations.to_frame(index=False),
+        stations=stations.to_frame(index=False, name=["station", "arrondissement"]),
         counts=dense(("arrivees_cette_heure", "departs_cette_heure")),
         context=dense(CONTEXT_COLUMNS),
     )
