@@ -1,0 +1,72 @@
+{
+  "checkpoint_sha256": "152f23489fb9d1a4da15fb9345bbf26528416759e9acabbff0d3cb6da87b3261",
+  "k": 4,
+  "splits": {
+    "train": {
+      "samples": 2396450,
+      "mae_arrivees": 1.1422255039215088,
+      "mae_departs": 1.139910340309143,
+      "deterministic": true,
+      "group_share_pct": {
+        "uncertain": 64.3,
+        "possibly_empty": 18.1,
+        "likely_available": 17.61
+      },
+      "answer_yes_pct": 81.9,
+      "uncertain_pct": 64.3,
+      "refit_ari_other_seed": 0.563,
+      "edge_cases": {
+        "zero_activity_24h_pct_of_rows": 18.47,
+        "zero_activity_uncertain_pct": 100.0,
+        "sustained_departures_pct_of_rows": 7.81,
+        "sustained_departures_no_bike_pct": 93.64,
+        "missing_forecast_rows": 0,
+        "missing_forecast_uncertain_pct": null
+      }
+    },
+    "val": {
+      "samples": 485135,
+      "mae_arrivees": 1.2607338428497314,
+      "mae_departs": 1.2573435306549072,
+      "deterministic": true,
+      "group_share_pct": {
+        "uncertain": 59.66,
+        "likely_available": 20.36,
+        "possibly_empty": 19.98
+      },
+      "answer_yes_pct": 80.02,
+      "uncertain_pct": 59.66,
+      "refit_ari_other_seed": 0.638,
+      "edge_cases": {
+        "zero_activity_24h_pct_of_rows": 14.43,
+        "zero_activity_uncertain_pct": 100.0,
+        "sustained_departures_pct_of_rows": 8.19,
+        "sustained_departures_no_bike_pct": 95.06,
+        "missing_forecast_rows": 0,
+        "missing_forecast_uncertain_pct": null
+      }
+    },
+    "test": {
+      "samples": 485135,
+      "mae_arrivees": 1.215386152267456,
+      "mae_departs": 1.2107818126678467,
+      "deterministic": true,
+      "group_share_pct": {
+        "uncertain": 61.85,
+        "likely_available": 19.21,
+        "possibly_empty": 18.94
+      },
+      "answer_yes_pct": 81.06,
+      "uncertain_pct": 61.85,
+      "refit_ari_other_seed": 0.466,
+      "edge_cases": {
+        "zero_activity_24h_pct_of_rows": 14.28,
+        "zero_activity_uncertain_pct": 100.0,
+        "sustained_departures_pct_of_rows": 8.01,
+        "sustained_departures_no_bike_pct": 94.67,
+        "missing_forecast_rows": 4676,
+        "missing_forecast_uncertain_pct": 78.51
+      }
+    }
+  }
+}
