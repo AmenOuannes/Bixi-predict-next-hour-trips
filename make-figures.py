@@ -9,7 +9,9 @@ The saved models are only evaluated on the test split here; nothing is retrained
 
 Usage:
     python make-figures.py
-    python make-figures.py --png        # also writes PNG copies (posters, slides)
+    python make-figures.py --png        # also writes PNG copies (300 dpi)
+
+Fonts follow chart_style.POSTER so the charts stay readable on a printed poster.
 """
 
 import argparse
@@ -25,6 +27,7 @@ import numpy as np
 import pandas as pd
 import torch
 
+from chart_style import PNG_DPI, use_poster_style
 from rnn_baseline import BixiRNN, ContextEncoder, RNNConfig, select_features
 from rnn_data import load_split
 
@@ -54,9 +57,9 @@ def save(figure, path, png):
     figure.tight_layout()
     figure.savefig(path.with_suffix(".svg"), format="svg")
     if png:
-        figure.savefig(path.with_suffix(".png"), dpi=200)
+        figure.savefig(path.with_suffix(".png"), dpi=PNG_DPI)
     plt.close(figure)
-    print("wrote", path.with_suffix(".svg").relative_to(ROOT))
+    print("wrote", path.with_suffix(".svg").resolve().relative_to(ROOT.resolve()))
 
 
 def bar_labels(axis, bars, fmt="{:.3f}", tops=None):
@@ -64,7 +67,7 @@ def bar_labels(axis, bars, fmt="{:.3f}", tops=None):
     tops = [bar.get_height() for bar in bars] if tops is None else list(tops)
     for bar, top in zip(bars, tops):
         axis.annotate(fmt.format(bar.get_height()), (bar.get_x() + bar.get_width() / 2, top),
-                      xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8)
+                      xytext=(0, 3), textcoords="offset points", ha="center", fontsize="small")
 
 
 # ---------- charts in the style of the rnn-optimise branch ----------
@@ -73,7 +76,7 @@ def plot_test_mae(summary, out, png):
     labels = [LABELS[name] for name in summary.index]
     x = np.arange(len(labels))
     width = 0.38
-    figure, axis = plt.subplots(figsize=(10, 6))
+    figure, axis = plt.subplots(figsize=(12, 7))
     bar_labels(axis, axis.bar(x - width / 2, summary.mae_arrivees, width, label="Arrivals"))
     bar_labels(axis, axis.bar(x + width / 2, summary.mae_departs, width, label="Departures"))
     axis.set_title("Test MAE (mean of 3 seeds)")
@@ -94,7 +97,7 @@ def plot_accuracy(summary, out, png, within_only=False):
                                              "Departures exact", "Departures raw ±1")}
     x = np.arange(len(labels))
     width = 0.8 / len(rates)
-    figure, axis = plt.subplots(figsize=(10, 6))
+    figure, axis = plt.subplots(figsize=(12, 7))
     for index, (label, values) in enumerate(rates.items()):
         bars = axis.bar(x + (index - (len(rates) - 1) / 2) * width, values, width, label=label)
         bar_labels(axis, bars, "{:.1f}")
@@ -108,30 +111,32 @@ def plot_accuracy(summary, out, png, within_only=False):
 
 
 def plot_learning_curves(histories, out, png):
-    figure, axis = plt.subplots(figsize=(10, 6))
+    figure, axis = plt.subplots(figsize=(12, 7))
     for key, history in sorted(histories.items()):
         name, seed = key.split("/")
         epochs = [step["epoch"] for step in history]
         color = COLORS[name]
-        axis.plot(epochs, [step["train"] for step in history], color=color, alpha=0.6, linewidth=1,
-                  label=f"{LABELS[name]} seed {seed} train")
-        axis.plot(epochs, [step["val"] for step in history], color=color, linestyle="--", linewidth=1,
-                  label=f"{LABELS[name]} seed {seed} val")
-    axis.set_title("Training and validation log-MSE")
+        first = seed == "0"  # one legend entry per model and split, not per seed
+        axis.plot(epochs, [step["train"] for step in history], color=color, alpha=0.6,
+                  label=f"{LABELS[name]}, train" if first else None)
+        axis.plot(epochs, [step["val"] for step in history], color=color, linestyle="--",
+                  label=f"{LABELS[name]}, validation" if first else None)
+    axis.set_title("Training and validation log-MSE (3 seeds)")
     axis.set_xlabel("Epoch")
     axis.set_ylabel("Log-MSE")
     axis.grid(alpha=0.25)
-    axis.legend(fontsize=7, ncol=2)
+    axis.legend()
     save(figure, out / "lstm-training-log-mse", png)
 
-    figure, axis = plt.subplots(figsize=(10, 6))
+    figure, axis = plt.subplots(figsize=(12, 7))
     for name in MODELS:
         curves = np.array([[step["val"] for step in history]
                            for key, history in histories.items() if key.startswith(f"{name}/")])
         epochs = np.arange(1, curves.shape[1] + 1)
         axis.fill_between(epochs, curves.min(axis=0), curves.max(axis=0), color=COLORS[name], alpha=0.2)
         axis.plot(epochs, curves.mean(axis=0), marker=".", color=COLORS[name], label=f"{LABELS[name]} (mean, min-max)")
-    axis.set_title("Validation log-MSE by epoch (3 seeds; the lowest epoch is kept)")
+    axis.set_xticks(range(1, len(epochs) + 1))
+    axis.set_title("Validation log-MSE by epoch (3 seeds)")
     axis.set_xlabel("Epoch")
     axis.set_ylabel("Validation log-MSE (lower is better)")
     axis.grid(alpha=0.25)
@@ -140,14 +145,14 @@ def plot_learning_curves(histories, out, png):
 
 
 def plot_validation_vs_test(runs, out, png):
-    figure, axis = plt.subplots(figsize=(8, 6))
+    figure, axis = plt.subplots(figsize=(10, 7))
     for name in MODELS:
         rows = runs[runs.experience == name]
         test = (rows.mae_arrivees + rows.mae_departs) / 2
         axis.scatter(rows.val_log_mse, test, s=60, color=COLORS[name], label=LABELS[name])
         for val, mae, seed in zip(rows.val_log_mse, test, rows.graine):
-            axis.annotate(f"seed {int(seed)}", (val, mae), xytext=(5, 4), textcoords="offset points", fontsize=8)
-    axis.set_title("Validation log-MSE vs test mean MAE (test scores are descriptive only)")
+            axis.annotate(f"seed {int(seed)}", (val, mae), xytext=(6, 4), textcoords="offset points", fontsize="small")
+    axis.set_title("Validation loss vs test MAE (one point per seed)")
     axis.set_xlabel("Best validation log-MSE")
     axis.set_ylabel("Test mean MAE (trips)")
     axis.grid(alpha=0.25)
@@ -161,13 +166,13 @@ def plot_conditions(summary, out, png):
     names = list(CONDITIONS)
     x = np.arange(len(names))
     width = 0.8 / len(summary)
-    figure, axis = plt.subplots(figsize=(11, 6))
+    figure, axis = plt.subplots(figsize=(13, 7))
     for index, (name, row) in enumerate(summary.iterrows()):
         bars = axis.bar(x + (index - (len(summary) - 1) / 2) * width, row[names], width,
                         color=COLORS[name], label=LABELS[name])
         bar_labels(axis, bars, "{:.2f}")
-    axis.set_title("Test MAE by condition at the predicted hour (arrivals and departures pooled)")
-    axis.set_ylabel("MAE (trips; lower is better)")
+    axis.set_title("Test MAE by condition at the predicted hour")
+    axis.set_ylabel("MAE, arrivals and departures (trips)")
     axis.set_xticks(x, [CONDITIONS[name] for name in names])
     axis.legend()
     axis.grid(axis="y", alpha=0.25)
@@ -204,7 +209,7 @@ def plot_by_hour(test, predicted, out, png):
     def by_hour(error):
         return pd.Series(error).groupby(hour).mean()
 
-    figure, axis = plt.subplots(figsize=(11, 6))
+    figure, axis = plt.subplots(figsize=(13, 7))
     demand = axis.twinx()
     demand.fill_between(range(24), pd.Series(actual[:, 1]).groupby(hour).mean(), color="0.85", step="mid",
                         label="Mean departures per station")
@@ -213,18 +218,18 @@ def plot_by_hour(test, predicted, out, png):
     axis.set_zorder(demand.get_zorder() + 1)
     axis.patch.set_visible(False)
     axis.plot(range(24), by_hour(np.abs(persistence[:, 1] - actual[:, 1])), color=COLORS["persistance"],
-              linestyle="--", marker=".", label=LABELS["persistance"])
+              linestyle="--", marker="o", label=LABELS["persistance"])
     for name in MODELS:
         curves = [by_hour(np.abs(p[:, 1] - actual[:, 1])) for (n, _), p in predicted.items() if n == name]
-        axis.plot(range(24), np.mean(curves, axis=0), color=COLORS[name], marker=".", label=LABELS[name])
-    axis.set_title("Test MAE by hour of the day (departures; mean of 3 seeds)")
-    axis.set_xlabel("Hour of the predicted trip (local time)")
+        axis.plot(range(24), np.mean(curves, axis=0), color=COLORS[name], marker="o", label=LABELS[name])
+    axis.set_title("Departure MAE by hour of the day (mean of 3 seeds)")
+    axis.set_xlabel("Hour of the predicted trips (local time)")
     axis.set_ylabel("MAE (trips; lower is better)")
     axis.set_xticks(range(0, 24, 2))
     axis.grid(alpha=0.25)
     lines, labels = axis.get_legend_handles_labels()
     extra, extra_labels = demand.get_legend_handles_labels()
-    axis.legend(lines + extra, labels + extra_labels, loc="upper left")
+    axis.legend(lines + extra, labels + extra_labels, loc="upper left", framealpha=0.95)
     save(figure, out / "lstm-mae-by-hour", png)
 
 
@@ -240,13 +245,13 @@ def plot_station(test, predicted, split_dir, sequences, out, png, days=4):
     keep = time < time.min() + pd.Timedelta(days=days)
     rows, time = rows[keep], time[keep]
     counts = [test.feature_names.index(name) for name in ("arrivees", "departs")]
-    figure, axis = plt.subplots(figsize=(13, 5.5))
-    axis.plot(time, actual[rows], color="black", linewidth=1.6, label="Actual")
+    figure, axis = plt.subplots(figsize=(15, 7))
+    axis.plot(time, actual[rows], color="black", linewidth=2.8, label="Actual")
     axis.plot(time, np.asarray(test.X[rows, -1, counts[1]]), color=COLORS["persistance"], linestyle="--",
-              linewidth=1, label=LABELS["persistance"])
+              linewidth=1.8, label=LABELS["persistance"])
     for name in MODELS:
-        axis.plot(time, predicted[name, 0][rows, 1], color=COLORS[name], linewidth=1.3, label=f"{LABELS[name]} (seed 0)")
-    axis.set_title(f"Departures per hour at {station} (busiest test station), first {days} test days")
+        axis.plot(time, predicted[name, 0][rows, 1], color=COLORS[name], linewidth=2.2, label=LABELS[name])
+    axis.set_title(f"Departures per hour at the busiest test station, first {days} test days\n{station} (seed 0)")
     axis.set_ylabel("Departures in the hour")
     axis.grid(alpha=0.25)
     axis.legend(ncol=2)
@@ -264,6 +269,7 @@ def main():
     parser.add_argument("--sans-predictions", action="store_true",
                         help="skip the charts that need the saved models and the test split")
     args = parser.parse_args()
+    use_poster_style()
     args.sortie.mkdir(parents=True, exist_ok=True)
 
     data = pd.read_csv(args.resultats / "experiences.csv").drop_duplicates(["experience", "graine"], keep="last")
@@ -279,7 +285,6 @@ def main():
     plot_learning_curves({k: v for k, v in histories.items() if k.split("/")[0] in MODELS}, args.sortie, args.png)
     plot_validation_vs_test(runs, args.sortie, args.png)
     plot_conditions(summary, args.sortie, args.png)
-
 
     if not args.sans_predictions:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
