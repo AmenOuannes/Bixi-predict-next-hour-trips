@@ -319,8 +319,9 @@ python3 make-poster-charts.py --groupes rnn random-forest
 ```
 
 `make-poster-charts.py` redraws every project chart with larger fonts
-(16 pt text, 20 pt titles) in `assets/affiche/`, as SVG and as 300 dpi PNG.
-The style is in `chart_style.py`; `make-figures.py` uses it too. Nothing is
+(16 pt text, 18 pt titles, 16 pt axis labels, 14 pt ticks and legends) in `assets/affiche/`, as SVG and as 300 dpi PNG.
+The style is in `chart_style.py`; `make-figures.py` and `visualize_rnn_results.py`
+use it too, and the random forest notebook sets the same sizes. Nothing is
 retrained.
 
 | Folder | Charts | Source |

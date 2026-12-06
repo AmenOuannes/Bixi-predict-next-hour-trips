@@ -178,7 +178,7 @@ def rnn_charts(out):
                  "Test MAE (trips; lower is better)")
     axis.set_xlim(0, max(persistence.mae_departures, persistence.mae_arrivals) * 1.15)
     axis.set_title("Vanilla RNN: test MAE by configuration\n(ordered by validation MAE, best at the top)")
-    axis.legend(loc="upper right")
+    axis.legend(loc="center right")
     save(figure, out / "rnn-test-mae")
 
     figure, axes = plt.subplots(1, 2, figsize=(18, 11), sharey=True)
@@ -187,7 +187,8 @@ def rnn_charts(out):
         grouped_barh(axis, columns, ["Arrivals", "Departures"], "{:.1f}", "Test samples (%)")
         axis.set_xlim(0, 100)
         axis.set_title(title)
-        axis.legend(loc="upper right")
+    handles, names = axes[0].get_legend_handles_labels()
+    figure.legend(handles, names, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.04))
     figure.suptitle("Vanilla RNN: share of exact and near-exact predictions")
     save(figure, out / "rnn-test-accuracy")
 
@@ -196,7 +197,7 @@ def rnn_charts(out):
                  "Test samples within one trip (%)")
     axis.set_xlim(0, 100)
     axis.set_title("Vanilla RNN: predictions within ±1 trip")
-    axis.legend(loc="upper right")
+    axis.legend(loc="center right")
     save(figure, out / "rnn-test-raw-within-1")
 
     figure, axes = plt.subplots(1, 2, figsize=(18, 8), sharey=True)

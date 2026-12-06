@@ -31,6 +31,8 @@ from chart_style import PNG_DPI, use_poster_style
 from rnn_baseline import BixiRNN, ContextEncoder, RNNConfig, select_features
 from rnn_data import load_split
 
+use_poster_style()  # larger fonts for every chart drawn by this module
+
 ROOT = Path(__file__).parent
 _spec = importlib.util.spec_from_file_location("run_experiments", ROOT / "run-experiments.py")
 experiments = importlib.util.module_from_spec(_spec)
@@ -269,7 +271,6 @@ def main():
     parser.add_argument("--sans-predictions", action="store_true",
                         help="skip the charts that need the saved models and the test split")
     args = parser.parse_args()
-    use_poster_style()
     args.sortie.mkdir(parents=True, exist_ok=True)
 
     data = pd.read_csv(args.resultats / "experiences.csv").drop_duplicates(["experience", "graine"], keep="last")

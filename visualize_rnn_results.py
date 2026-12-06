@@ -19,6 +19,7 @@ import torch
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from chart_style import use_poster_style
 from rnn_baseline import BixiRNN, RNNConfig
 from rnn_data import SplitData, load_split
 from rnn_experiments import (
@@ -28,6 +29,8 @@ from rnn_experiments import (
     select_window,
 )
 from rnn_metrics import count_metrics
+
+use_poster_style()  # larger fonts for every chart drawn by this module
 
 
 def _json_safe(value: Any) -> Any:
@@ -141,7 +144,7 @@ def _plot_raw_within_one(
     axis.set_title("Test raw within-±1 accuracy by checkpoint (ordered by validation MAE)")
     axis.set_ylabel("Samples within one trip (%)")
     axis.set_ylim(0, 100)
-    axis.set_xticks(x, labels, rotation=45, ha="right", fontsize=8)
+    axis.set_xticks(x, labels, rotation=45, ha="right", fontsize="small")
     axis.legend()
     axis.grid(axis="y", alpha=0.25)
     figure.tight_layout()
@@ -169,7 +172,7 @@ def _plot_learning_curves(
     axis.set_xlabel("Epoch")
     axis.set_ylabel("Log-MSE")
     axis.grid(alpha=0.25)
-    axis.legend(fontsize=7, ncol=2)
+    axis.legend(fontsize="small", ncol=2)
     figure.tight_layout()
     figure.savefig(log_mse_path, format="svg")
     plt.close(figure)
@@ -187,7 +190,7 @@ def _plot_learning_curves(
     axis.set_xlabel("Epoch")
     axis.set_ylabel("MAE (trips; lower is better)")
     axis.grid(alpha=0.25)
-    axis.legend(fontsize=8)
+    axis.legend(fontsize="small")
     figure.tight_layout()
     figure.savefig(mae_path, format="svg")
     plt.close(figure)
@@ -207,7 +210,7 @@ def _plot_test_mae(evaluated: list[dict[str, Any]], persistence_metrics: dict[st
     axis.bar(x + width / 2, departures, width, label="Departures")
     axis.set_title("Test MAE by checkpoint (ordered by validation MAE)")
     axis.set_ylabel("MAE (trips; lower is better)")
-    axis.set_xticks(x, labels, rotation=45, ha="right", fontsize=8)
+    axis.set_xticks(x, labels, rotation=45, ha="right", fontsize="small")
     axis.legend()
     axis.grid(axis="y", alpha=0.25)
     figure.tight_layout()
@@ -240,7 +243,7 @@ def _plot_accuracy_rates(
     axis.set_title("Test exact and raw within-±1 rates")
     axis.set_ylabel("Samples (%)")
     axis.set_ylim(0, 100)
-    axis.set_xticks(x, labels, rotation=45, ha="right", fontsize=8)
+    axis.set_xticks(x, labels, rotation=45, ha="right", fontsize="small")
     axis.legend(ncol=2)
     axis.grid(axis="y", alpha=0.25)
     figure.tight_layout()
@@ -254,7 +257,7 @@ def _plot_validation_vs_test(evaluated: list[dict[str, Any]], output_path: Path)
         test_mae = float(np.mean(item["test_metrics"]["MAE"]))
         validation_mae = float(item["validation_mean_mae"])
         axis.scatter(validation_mae, test_mae, s=65)
-        axis.annotate(item["model"], (validation_mae, test_mae), xytext=(5, 4), textcoords="offset points", fontsize=8)
+        axis.annotate(item["model"], (validation_mae, test_mae), xytext=(5, 4), textcoords="offset points", fontsize="small")
     values = [
         value
         for item in evaluated

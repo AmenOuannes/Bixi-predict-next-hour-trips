@@ -43,9 +43,14 @@ def _is_number(text: str) -> bool:
 
 
 def _comment(group) -> str:
+    """Text of a group: matplotlib stores it as a comment (text drawn as paths) or a <text> element."""
     for node in group.iter():
         if callable(node.tag) and node.text:  # xml comment
             return node.text.strip()
+    for node in group.iter(f"{SVG}text"):
+        text = "".join(node.itertext()).strip()
+        if text:
+            return text
     return ""
 
 
