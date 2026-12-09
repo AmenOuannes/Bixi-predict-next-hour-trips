@@ -310,3 +310,29 @@ does not retrain anything. It takes under a minute on a GPU.
 | `lstm-station-departures` | Actual and predicted departures at the busiest test station over four days. |
 
 The first six follow the RNN charts of the `rnn-optimise` branch.
+
+## Poster charts
+
+```sh
+python3 make-poster-charts.py
+python3 make-poster-charts.py --groupes rnn random-forest
+```
+
+`make-poster-charts.py` redraws every project chart with larger fonts
+(16 pt text, 18 pt titles, 16 pt axis labels, 14 pt ticks and legends) in `assets/affiche/`, as SVG and as 300 dpi PNG.
+The style is in `chart_style.py`; `make-figures.py` and `visualize_rnn_results.py`
+use it too, and the random forest notebook sets the same sizes. Nothing is
+retrained.
+
+| Folder | Charts | Source |
+| --- | --- | --- |
+| `lstm/` | The nine LSTM charts above. | Saved models in `results/lstm/`, evaluated on the test split. |
+| `rnn/` | Test MAE, exact and within-±1 rates, learning curves, validation MAE, validation vs test. | Values read from `assets/rnn-*.svg`. |
+| `random-forest/` | Five configurations with and without weather; daily arrivals and departures in August. | `results/random_forest/comparaison_hyperparametres.csv` and `metriques.json`; daily totals read from `results/random_forest/graphique_comparatif_*.svg`. |
+| `donnees/` | Stations with no activity on August 1; trips by weather and road work. | `datasets/bixi-stations-heures-mai-aout-2025.csv`. |
+
+The RNN runs and the random forest prediction files are not in the repository.
+For those charts, `svg_chart_data.py` reads the values back from the original
+matplotlib SVG files, which store exact coordinates and tick labels. The
+original SVG files stay unchanged. Configurations that two search stages
+trained with identical results appear once.
