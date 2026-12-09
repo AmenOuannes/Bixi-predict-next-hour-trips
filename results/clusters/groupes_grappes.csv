@@ -1,0 +1,5 @@
+grappe,pred_arrivees,pred_departs,pred_flux_net,flux_net_3h,flux_net_24h,activite_24h,heure_sin,heure_cos,groupe,incertain,velo_disponible
+0,0.22,0.26,0.053,0.071,-0.11,2.326,0.33,-0.531,uncertain,True,True
+1,1.632,1.483,-0.407,-1.229,-1.476,5.138,-0.397,-0.097,likely_available,False,True
+2,0.237,0.2,-0.053,-0.103,0.025,2.861,0.027,0.677,uncertain,True,True
+3,1.496,1.684,0.537,1.336,1.804,5.286,-0.195,-0.299,possibly_empty,False,False
