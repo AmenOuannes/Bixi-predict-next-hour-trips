@@ -64,17 +64,17 @@ def plot_architecture(out, png):
     axis.set_ylim(0, 4.8)
     axis.axis("off")
     boxes = [
-        (0.2, "Inputs\n(known at request time)", "Last 24 h of arrivals\nand departures\n+ calendar\n+ forecast weather", "#e8eef7"),
-        (3.5, "LSTM flow model", "B_prevision, seed 2\n32 hidden units\n→ expected arrivals\nand departures", "#fde8d0"),
-        (6.8, "Station-hour clusters\n(unsupervised, k-means)", "8 features: predicted flows,\nnet flow 3 h / 24 h,\nactivity, hour of day\n→ 4 clusters", "#e6f2e1"),
-        (10.1, "Rules on cluster centers", "Sustained net departures → no\nSustained net arrivals → yes\nOtherwise → yes,\nwith an uncertain flag", "#f6e3e6"),
+        (0.07, "Inputs\n(known at request time)", "Last 24 h of arrivals\nand departures\n+ calendar\n+ forecast weather", "#e8eef7"),
+        (3.37, "LSTM flow model", "B_prevision, seed 2\n32 hidden units\n→ expected arrivals\nand departures", "#fde8d0"),
+        (6.67, "Station-hour clusters\n(unsupervised, k-means)", "8 features: predicted flows,\nnet flow 3 h / 24 h,\nactivity, hour of day\n→ 4 clusters", "#e6f2e1"),
+        (9.97, "Rules on cluster centers", "Sustained net departures → no\nSustained net arrivals → yes\nOtherwise → yes,\nwith an uncertain flag", "#f6e3e6"),
     ]
     for x, title, body, color in boxes:
-        axis.add_patch(FancyBboxPatch((x, 1.2), 2.7, 2.6, boxstyle="round,pad=0.05", fc=color, ec="0.3"))
-        axis.text(x + 1.35, 3.45, title, ha="center", va="center", fontsize=10.5, fontweight="bold")
-        axis.text(x + 1.35, 2.25, body, ha="center", va="center", fontsize=10)
-    for x in (2.95, 6.25, 9.55):
-        axis.add_patch(FancyArrowPatch((x, 2.5), (x + 0.5, 2.5), arrowstyle="-|>", mutation_scale=18, color="0.3"))
+        axis.add_patch(FancyBboxPatch((x, 1.2), 2.9, 2.6, boxstyle="round,pad=0.05", fc=color, ec="0.3"))
+        axis.text(x + 1.45, 3.45, title, ha="center", va="center", fontsize=10.5, fontweight="bold")
+        axis.text(x + 1.45, 2.25, body, ha="center", va="center", fontsize=10)
+    for x in (3.02, 6.32, 9.62):
+        axis.add_patch(FancyArrowPatch((x, 2.5), (x + 0.30, 2.5), arrowstyle="-|>", mutation_scale=13, color="0.3"))
     axis.text(6.5, 0.55, "Output: bike likely available in the next hour, yes / no, + uncertain flag\n"
               "No bike-count observation exists, so groups are hypotheses and accuracy cannot be measured.",
               ha="center", va="center", fontsize=10, style="italic")
