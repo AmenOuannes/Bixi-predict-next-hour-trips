@@ -22,6 +22,7 @@ import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from availability_rules import predict_availability
+from chart_style import use_poster_style
 from flow_inputs import load_hourly, split_inputs, windows
 from frozen_flow_model import load_frozen_model
 from station_clusters import CHUNK, MODEL_FILE, OUTPUT_DIR, cluster_features
@@ -37,7 +38,7 @@ def save(figure, path, png):
     figure.tight_layout()
     figure.savefig(path.with_suffix(".svg"), format="svg")
     if png:
-        figure.savefig(path.with_suffix(".png"), dpi=200)
+        figure.savefig(path.with_suffix(".png"), dpi=300)
     plt.close(figure)
     print("wrote", path.with_suffix(".svg").relative_to(ROOT))
 
@@ -56,7 +57,9 @@ def test_run(hourly, frozen, model):
 
 
 def plot_architecture(out, png):
-    figure, axis = plt.subplots(figsize=(13, 4.8))
+    # 10,5 po de large pour 13 unites d'axe : le schema est moins reduit
+    # sur l'affiche, donc son texte interne reste lisible une fois imprime.
+    figure, axis = plt.subplots(figsize=(10.5, 4.8))
     axis.set_xlim(0, 13)
     axis.set_ylim(0, 4.8)
     axis.axis("off")
@@ -64,18 +67,18 @@ def plot_architecture(out, png):
         (0.2, "Inputs\n(known at request time)", "Last 24 h of arrivals\nand departures\n+ calendar\n+ forecast weather", "#e8eef7"),
         (3.5, "LSTM flow model", "B_prevision, seed 2\n32 hidden units\n→ expected arrivals\nand departures", "#fde8d0"),
         (6.8, "Station-hour clusters\n(unsupervised, k-means)", "8 features: predicted flows,\nnet flow 3 h / 24 h,\nactivity, hour of day\n→ 4 clusters", "#e6f2e1"),
-        (10.1, "Rules on cluster centers", "Sustained net departures → no\nSustained net arrivals → yes\nOtherwise → yes + uncertain flag", "#f6e3e6"),
+        (10.1, "Rules on cluster centers", "Sustained net departures → no\nSustained net arrivals → yes\nOtherwise → yes,\nwith an uncertain flag", "#f6e3e6"),
     ]
     for x, title, body, color in boxes:
         axis.add_patch(FancyBboxPatch((x, 1.2), 2.7, 2.6, boxstyle="round,pad=0.05", fc=color, ec="0.3"))
-        axis.text(x + 1.35, 3.45, title, ha="center", va="center", fontsize=9.5, fontweight="bold")
-        axis.text(x + 1.35, 2.25, body, ha="center", va="center", fontsize=8.5)
+        axis.text(x + 1.35, 3.45, title, ha="center", va="center", fontsize=10.5, fontweight="bold")
+        axis.text(x + 1.35, 2.25, body, ha="center", va="center", fontsize=10)
     for x in (2.95, 6.25, 9.55):
         axis.add_patch(FancyArrowPatch((x, 2.5), (x + 0.5, 2.5), arrowstyle="-|>", mutation_scale=18, color="0.3"))
     axis.text(6.5, 0.55, "Output: bike likely available in the next hour, yes / no, + uncertain flag\n"
               "No bike-count observation exists, so groups are hypotheses and accuracy cannot be measured.",
-              ha="center", va="center", fontsize=9.5, style="italic")
-    axis.set_title("Final architecture: LSTM predicts flows, clusters and rules decide availability", fontsize=12)
+              ha="center", va="center", fontsize=10, style="italic")
+    axis.set_title("Final architecture: LSTM predicts flows, clusters and rules decide availability", fontsize=14)
     save(figure, out / "pipeline-architecture", png)
 
 
@@ -132,7 +135,7 @@ def plot_by_hour(samples, results, out, png):
     axis.set_xlabel("Hour of the predicted trip (local time)")
     axis.set_ylabel("Share of station-hours (%)")
     axis.set_title("Availability groups by hour of day (test split)")
-    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3, fontsize=8)
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)
     save(figure, out / "group-by-hour", png)
 
 
@@ -142,6 +145,7 @@ def main():
     parser.add_argument("--png", action="store_true", help="also write PNG copies")
     args = parser.parse_args()
     args.sortie.mkdir(parents=True, exist_ok=True)
+    use_poster_style()
 
     model = joblib.load(MODEL_FILE)
     report = json.loads((OUTPUT_DIR / "verification.json").read_text(encoding="utf-8"))
