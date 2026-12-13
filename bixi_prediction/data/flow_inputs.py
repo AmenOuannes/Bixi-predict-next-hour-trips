@@ -7,7 +7,6 @@ The target-hour weather is a simulated forecast (same noise as the training of s
 never the observed weather of the hour to predict.
 """
 
-import importlib.util
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,9 +14,11 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from frozen_flow_model import CONTEXT_NAMES, FEATURE_NAMES
+from bixi_prediction.data.splits import assign_hours
+from bixi_prediction.models.lstm_experiments import forecast_context
+from bixi_prediction.paths import ROOT
+from bixi_prediction.models.frozen import CONTEXT_NAMES, FEATURE_NAMES
 
-ROOT = Path(__file__).parent
 HOURLY_FILE = ROOT / "datasets" / "bixi-stations-heures-mai-aout-2025.csv"
 WINDOW = 24
 SPLIT_PERCENT = {"train": 70, "val": 15, "test": 15}
@@ -25,13 +26,6 @@ SPLIT_INDEX = {"train": 0, "val": 1, "test": 2}  # same index as in run-experime
 FORECAST_SEED = 2  # seed of the saved B_prevision_graine2 checkpoint
 TARGET_WEATHER = ("temp_cible", "pluie_mm_cible", "nuages_cible", "vent_cible", "humidite_cible")
 CONTEXT_COLUMNS = CONTEXT_NAMES[:-1]  # meteo_cible_manquante is derived
-
-
-def _load_script(name: str, file: str):
-    spec = importlib.util.spec_from_file_location(name, ROOT / file)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 @dataclass(frozen=True)
@@ -81,9 +75,8 @@ def load_hourly(path: Path = HOURLY_FILE) -> Hourly:
 
 def split_target_hours(hourly: Hourly, split: str) -> np.ndarray:
     """Target-hour indices of a split, using the chronological rule of split-sequence-dataset.py."""
-    assign = _load_script("split_sequence_dataset", "split-sequence-dataset.py").assign_hours
     targets = hourly.hours[WINDOW:]  # the first WINDOW hours have no full window
-    names = assign(targets, SPLIT_PERCENT, WINDOW)
+    names = assign_hours(targets, SPLIT_PERCENT, WINDOW)
     return np.array([i + WINDOW for i, hour in enumerate(targets) if names.get(hour) == split])
 
 
@@ -97,8 +90,7 @@ def split_inputs(hourly: Hourly, split: str) -> SplitInputs:
     context[missing[:, None] & np.isin(np.arange(context.shape[1]), weather)[None, :]] = 0
     context = np.concatenate([context, missing[:, None].astype(np.float32)], axis=1)
 
-    experiments = _load_script("run_experiments", "run-experiments.py")
-    forecast = experiments.forecast_context(
+    forecast = forecast_context(
         SimpleNamespace(C=context, context_names=CONTEXT_NAMES),
         1000 * FORECAST_SEED + SPLIT_INDEX[split],
     )

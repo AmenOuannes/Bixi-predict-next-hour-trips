@@ -11,7 +11,7 @@ except ImportError:
 class RNNBaselineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        from rnn_baseline import (
+        from bixi_prediction.models.rnn import (
             BixiRNN,
             RNNConfig,
             predictions_to_counts,

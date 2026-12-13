@@ -158,7 +158,7 @@ not written.
 The RNN notebook uses these split CSV files. It does not need the optional
 pickle output.
 
-`rnn_data.load_split` returns `X` (sequence columns, `(samples, window, 7)`),
+`bixi_prediction.data.loading.load_split` returns `X` (sequence columns, `(samples, window, 7)`),
 `C` (target-hour columns, `(samples, 11)`; zero columns for older splits), `y`,
 and the column names. It caches them as `.npy` files in `.rnn-cache` and reuses
 that cache while it is newer than the split CSVs.
@@ -266,7 +266,7 @@ simulated, not taken from archived forecasts.
 Target-hour variables are encoded with training statistics only: sine and cosine
 for hour and weekday, a weekend flag, log1p for rain, and standardization for
 the other values. Variable groups are defined in `FEATURE_GROUPS` in
-`rnn_baseline.py`.
+`bixi_prediction/models/rnn.py`.
 
 Results go to `results/lstm/`:
 
@@ -320,7 +320,7 @@ python3 make-poster-charts.py --groupes rnn random-forest
 
 `make-poster-charts.py` redraws every project chart with larger fonts
 (16 pt text, 18 pt titles, 16 pt axis labels, 14 pt ticks and legends) in `assets/affiche/`, as SVG and as 300 dpi PNG.
-The style is in `chart_style.py`; `make-figures.py` and `visualize_rnn_results.py`
+The style is in `bixi_prediction/reporting/style.py`; `make-figures.py` and `visualize_rnn_results.py`
 use it too, and the random forest notebook sets the same sizes. Nothing is
 retrained.
 
@@ -332,7 +332,7 @@ retrained.
 | `donnees/` | Stations with no activity on August 1; trips by weather and road work. | `datasets/bixi-stations-heures-mai-aout-2025.csv`. |
 
 The RNN runs and the random forest prediction files are not in the repository.
-For those charts, `svg_chart_data.py` reads the values back from the original
+For those charts, `bixi_prediction/reporting/svg_data.py` reads the values back from the original
 matplotlib SVG files, which store exact coordinates and tick labels. The
 original SVG files stay unchanged. Configurations that two search stages
 trained with identical results appear once.

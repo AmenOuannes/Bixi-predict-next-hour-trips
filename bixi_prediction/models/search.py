@@ -17,9 +17,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from rnn_baseline import BixiRNN, RNNConfig, predictions_to_counts, transform_inputs, transform_targets
-from rnn_data import SplitData
-from rnn_metrics import count_metrics
+from bixi_prediction.models.rnn import BixiRNN, RNNConfig, predictions_to_counts, transform_inputs, transform_targets
+from bixi_prediction.data.loading import SplitData
+from bixi_prediction.models.metrics import count_metrics
 
 
 def configure_experiment_logging(

@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from svg_chart_data import read_chart
+from bixi_prediction.reporting.svg_data import read_chart
 
 
 class ReadChartTests(unittest.TestCase):
