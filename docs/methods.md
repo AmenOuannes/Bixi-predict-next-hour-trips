@@ -22,7 +22,9 @@ Metrics: mean absolute error (MAE) in trips, RMSE, share of exact rounded predic
 
 - LSTM and RNN: chronological 70/15/15 by target hour. All stations of an hour go to the same split. A gap of one window (24 h) is dropped at each boundary.
 - Random forest: train May–July, test from August 1.
-- Models are chosen on validation data. The test split was viewed during development, so test scores are descriptive.
+- LSTM and RNN: models are chosen on validation data.
+- Random forest: the notebook scores all 5 configurations on the August test period, so "best of 5" is selected on test data. Treat it as exploratory.
+- The test split was viewed during development, so all test scores are descriptive.
 
 ## Baselines
 
@@ -37,9 +39,9 @@ Metrics: mean absolute error (MAE) in trips, RMSE, share of exact rounded predic
 | Model | Summary | Code |
 | --- | --- | --- |
 | Random forest | Scikit-learn pipeline, random search over 5 configurations, with and without weather. | `notebooks/bixi_random_forest.ipynb` |
-| Vanilla RNN | Staged search: window (6, 12, 24 h), then width and depth, then learning rate. Selected by validation MAE. | `compare_rnn.py`, `rnn_experiments.py` |
-| LSTM `LSTM_initial` | 7 window features, 32 hidden units, linear output. | `run-experiments.py` |
-| LSTM `B_prevision` | Window arrivals and departures, plus target-hour calendar and a **simulated weather forecast**, joined in a 32-unit ReLU layer. 3 seeds. | `run-experiments.py` |
+| Vanilla RNN | Staged search: window (6, 12, 24 h), then width and depth, then learning rate. Selected by validation MAE. | `bixi_prediction/models/compare.py`, `bixi_prediction/models/search.py` |
+| LSTM `LSTM_initial` | 7 window features, 32 hidden units, linear output. | `bixi_prediction/models/lstm_experiments.py` |
+| LSTM `B_prevision` | Window arrivals and departures, plus target-hour calendar and a **simulated weather forecast**, joined in a 32-unit ReLU layer. 3 seeds. | `bixi_prediction/models/lstm_experiments.py` |
 
 Forecast noise (shared by all stations in an hour): temperature ±1.5 °C, wind ±5 km/h, humidity ±8%, cloud ±1.5 oktas. Rain is missed in 30% of rainy hours and announced in 5% of dry hours.
 

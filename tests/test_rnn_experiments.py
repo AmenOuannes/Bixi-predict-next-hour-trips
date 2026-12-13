@@ -10,10 +10,10 @@ try:
 except ImportError:
     torch = None
 
-from rnn_data import SplitData
+from bixi_prediction.data.loading import SplitData
 
 if torch is not None:
-    from rnn_experiments import (
+    from bixi_prediction.models.search import (
         comparison_rows,
         load_experiment_results,
         run_rnn_experiment,
@@ -22,7 +22,7 @@ if torch is not None:
         save_experiment_result,
         select_window,
     )
-    from rnn_baseline import RNNConfig
+    from bixi_prediction.models.rnn import RNNConfig
 
 
 FEATURES = ("arrivees", "departs", "pluie", "soleil", "chaud", "travaux", "meteo_manquante")

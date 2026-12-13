@@ -15,7 +15,6 @@ Fonts follow chart_style.POSTER so the charts stay readable on a printed poster.
 """
 
 import argparse
-import importlib.util
 import json
 from pathlib import Path
 
@@ -27,16 +26,14 @@ import numpy as np
 import pandas as pd
 import torch
 
-from chart_style import PNG_DPI, use_poster_style
-from rnn_baseline import BixiRNN, ContextEncoder, RNNConfig, select_features
-from rnn_data import load_split
+from bixi_prediction.models import lstm_experiments as experiments
+from bixi_prediction.paths import ROOT
+from bixi_prediction.reporting.style import PNG_DPI, use_poster_style
+from bixi_prediction.models.rnn import BixiRNN, ContextEncoder, RNNConfig, select_features
+from bixi_prediction.data.loading import load_split
 
 use_poster_style()  # larger fonts for every chart drawn by this module
 
-ROOT = Path(__file__).parent
-_spec = importlib.util.spec_from_file_location("run_experiments", ROOT / "run-experiments.py")
-experiments = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(experiments)
 
 MODELS = ("LSTM_initial", "B_prevision")
 LABELS = {

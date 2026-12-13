@@ -5,9 +5,10 @@ import argparse
 import csv
 from contextlib import ExitStack
 from pathlib import Path
+from bixi_prediction.paths import DATASETS
 
 
-DATA_DIR = Path(__file__).parent / "datasets"
+DATA_DIR = DATASETS
 DEFAULT_INPUT = DATA_DIR / "bixi-sequences-fenetre-24h.csv"
 METADATA_COLUMNS = 4  # sample_id, station, arrondissement, heure_cible
 TARGET_COLUMNS = 2

@@ -7,9 +7,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from rnn_baseline import BixiRNN, ContextEncoder, RNNConfig, select_features
+from bixi_prediction.paths import RESULTS
+from bixi_prediction.models.rnn import BixiRNN, ContextEncoder, RNNConfig, select_features
 
-CHECKPOINT = Path(__file__).parent / "results" / "lstm" / "modeles" / "B_prevision_graine2.pt"
+CHECKPOINT = RESULTS / "lstm" / "modeles" / "B_prevision_graine2.pt"
 # Column order of the sequence CSV (build-sequence-dataset.py); the saved encoder expects this order.
 FEATURE_NAMES = ("arrivees", "departs", "pluie", "soleil", "chaud", "travaux", "meteo_manquante")
 CONTEXT_NAMES = (

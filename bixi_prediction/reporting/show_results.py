@@ -12,7 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).parent
+from bixi_prediction.paths import ROOT
+
 LABELS = {
     "persistance": "Repeat last hour",
     "veille": "Same hour yesterday",

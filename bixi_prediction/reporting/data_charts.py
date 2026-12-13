@@ -8,11 +8,12 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Iterator
+from bixi_prediction.paths import ASSETS, DATASETS
 
 
-DATA_FILE = Path(__file__).parent / "datasets/bixi-stations-heures-mai-aout-2025.csv"
-WEATHER_FILE = Path(__file__).parent / "datasets/meteo-montreal-2025-05-01_2025-08-31.csv"
-ASSETS_DIR = Path(__file__).parent / "assets"
+DATA_FILE = DATASETS / "bixi-stations-heures-mai-aout-2025.csv"
+WEATHER_FILE = DATASETS / "meteo-montreal-2025-05-01_2025-08-31.csv"
+ASSETS_DIR = ASSETS
 REQUIRED_COLUMNS = {
     "station", "arrondissement", "heure",
     "arrivees_heure_precedente", "departs_heure_precedente",

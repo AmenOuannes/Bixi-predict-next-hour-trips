@@ -9,9 +9,10 @@ from collections import deque
 from datetime import datetime, timedelta
 from itertools import chain
 from pathlib import Path
+from bixi_prediction.paths import DATASETS
 
 
-DATA_FILE = Path(__file__).parent / "datasets/bixi-stations-heures-mai-aout-2025.csv"
+DATA_FILE = DATASETS / "bixi-stations-heures-mai-aout-2025.csv"
 REQUIRED_COLUMNS = {
     "station", "arrondissement", "heure", "pluie", "soleil", "chaud",
     "travaux", "arrivees_cette_heure", "departs_cette_heure",

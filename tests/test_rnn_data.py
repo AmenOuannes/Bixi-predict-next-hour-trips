@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rnn_data import load_split
+from bixi_prediction.data.loading import load_split
 
 
 FEATURES = ("arrivees", "departs", "pluie", "soleil", "chaud", "travaux", "meteo_manquante")

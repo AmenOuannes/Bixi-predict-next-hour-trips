@@ -25,10 +25,10 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from rnn_baseline import BixiRNN, ContextEncoder, RNNConfig, select_features
-from rnn_data import load_split
+from bixi_prediction.paths import ROOT
+from bixi_prediction.models.rnn import BixiRNN, ContextEncoder, RNNConfig, select_features
+from bixi_prediction.data.loading import load_split
 
-ROOT = Path(__file__).parent
 SPLIT_DIR = ROOT / "datasets" / "bixi-sequences-fenetre-24h-split"
 EXPERIMENTS = {
     # Les 7 variables d'origine de la fenêtre, sans variables de l'heure prédite.

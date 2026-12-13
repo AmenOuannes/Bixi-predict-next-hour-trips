@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from rnn_data import SplitData
-from visualize_rnn_results import _metric_row, _plot_raw_within_one
+from bixi_prediction.data.loading import SplitData
+from bixi_prediction.reporting.rnn_results import _metric_row, _plot_raw_within_one
 
 
 class VisualizationTests(unittest.TestCase):
@@ -79,7 +79,7 @@ class VisualizationTests(unittest.TestCase):
         ]
         persistence = {"MAE": [1.8, 1.9], "Exact (%)": [42, 43], "Within ±1 (%)": [64, 63]}
         with tempfile.TemporaryDirectory() as temporary_dir:
-            from visualize_rnn_results import _plot_accuracy_rates, _plot_test_mae
+            from bixi_prediction.reporting.rnn_results import _plot_accuracy_rates, _plot_test_mae
 
             mae_path = Path(temporary_dir) / "test-mae.svg"
             accuracy_path = Path(temporary_dir) / "test-accuracy.svg"

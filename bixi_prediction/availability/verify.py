@@ -25,10 +25,10 @@ import numpy as np
 from sklearn.cluster import MiniBatchKMeans
 from sklearn.metrics import adjusted_rand_score
 
-from availability_rules import NET_FEATURES, NET_THRESHOLD, predict_availability
-from flow_inputs import load_hourly, split_inputs, windows
-from frozen_flow_model import CHECKPOINT, load_frozen_model
-from station_clusters import CHUNK, MODEL_FILE, OUTPUT_DIR, SEED, cluster_features
+from bixi_prediction.availability.rules import NET_FEATURES, NET_THRESHOLD, predict_availability
+from bixi_prediction.data.flow_inputs import load_hourly, split_inputs, windows
+from bixi_prediction.models.frozen import CHECKPOINT, load_frozen_model
+from bixi_prediction.availability.clusters import CHUNK, MODEL_FILE, OUTPUT_DIR, SEED, cluster_features
 
 CHECKPOINT_SHA256 = "152f23489fb9d1a4da15fb9345bbf26528416759e9acabbff0d3cb6da87b3261"
 REPORT_FILE = OUTPUT_DIR / "verification.json"

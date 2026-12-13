@@ -22,7 +22,7 @@ LSTM rows are the mean of 3 seeds.
 
 ![Test MAE by model](assets/lstm/lstm-test-mae.png)
 
-Source: [`results/lstm/experiences.csv`](results/lstm/experiences.csv). Chart code: [`make-figures.py`](make-figures.py).
+Source: [`results/lstm/experiences.csv`](results/lstm/experiences.csv). Chart code: [`bixi_prediction/reporting/lstm_figures.py`](bixi_prediction/reporting/lstm_figures.py).
 
 Things to know:
 
@@ -30,15 +30,15 @@ Things to know:
 - The weather in the best LSTM is a **simulated forecast** (real weather plus random errors), not archived forecasts.
 - The two LSTMs differ in inputs and output layer, so the 0.06 gap is not a clean measure of "the value of weather".
 
-### 2. Other methods, evaluated on their own protocol
+### 2. Other methods
 
-These are **not** comparable with the LSTM table. They use different splits and baselines.
+The RNN uses the same split and baseline as the LSTM, but one seed only. The random forest uses a different period and baseline, so do not compare it with the others. Its "best of 5" was picked on the same test data it is scored on, so treat it as exploratory.
 
 | Method | Protocol | Departures MAE | Baseline MAE |
 | --- | --- | ---: | ---: |
-| Random forest (best of 5 configurations) | Train May–July, test from Aug 1 | 1.377 | 1.651 (same hour, previous week) |
+| Random forest (best of 5, picked on test) | Train May–July, test from Aug 1 | 1.377 | 1.651 (same hour, previous week) |
 | Random forest, no weather | Same | 1.376 | 1.651 |
-| Vanilla RNN (best of 10 configurations) | Chronological 70/15/15 split | 1.269 | 1.649 (repeat last hour) |
+| Vanilla RNN (best of 10 by validation, 1 seed) | Chronological 70/15/15 split | 1.269 | 1.649 (repeat last hour) |
 
 - Adding weather did not help the random forest (1.377 with, 1.376 without).
 - For the RNN, a 24-hour window beat 6 and 12 hours.
@@ -63,12 +63,12 @@ All test numbers are **descriptive**: the test split was viewed during developme
 
 ## How it works
 
-1. **Clean the data.** Filter BIXI trips, Meteostat weather, road works and STM metro incidents to May–August 2025 (`filter-data.py`).
-2. **Build station-hour rows.** One row per station and hour, including quiet hours, with calendar, weather, works within 500 m and metro outages (`build-station-hour-dataset.py`).
-3. **Make 24-hour windows.** Each sample is 24 hours of history plus information about the target hour (`build-sequence-dataset.py`).
-4. **Split by time.** 70/15/15 by target hour, with a gap of one window at each boundary so no input overlaps another split (`split-sequence-dataset.py`).
+1. **Clean the data.** Filter BIXI trips, Meteostat weather, road works and STM metro incidents to May–August 2025 (`bixi_prediction/data/filtering.py`).
+2. **Build station-hour rows.** One row per station and hour, including quiet hours, with calendar, weather, works within 500 m and metro outages (`bixi_prediction/data/hourly.py`).
+3. **Make 24-hour windows.** Each sample is 24 hours of history plus information about the target hour (`bixi_prediction/data/sequences.py`).
+4. **Split by time.** 70/15/15 by target hour, with a gap of one window at each boundary so no input overlaps another split (`bixi_prediction/data/splits.py`).
 5. **Train and compare.** Random forest, vanilla RNN, LSTM. Pick models on validation data. Compare against repeat-last-hour baselines.
-6. **Explore availability.** Cluster the frozen LSTM output into flow groups and verify stability (`station_clusters.py`, `availability_rules.py`, `verify_pipeline.py`).
+6. **Explore availability.** Cluster the frozen LSTM output into flow groups and verify stability (`bixi_prediction/availability/`).
 
 More detail: [methods](docs/methods.md), [all results](docs/results.md), [reproduce](docs/reproduce.md), [dataset guide](datasets/README.md).
 
@@ -87,13 +87,15 @@ More detail: [methods](docs/methods.md), [all results](docs/results.md), [reprod
 | `notebooks/` | Random forest and RNN notebooks. |
 | `results/` | Saved metrics, model checkpoints and cluster outputs. |
 | `assets/` | Charts. `assets/affiche/` holds large-font poster versions. |
-| `*.py` | Pipeline, training and chart scripts. Tests are `test_*.py`. |
+| `bixi_prediction/` | Code. `data/` builds datasets, `models/` trains, `availability/` clusters, `reporting/` draws charts. |
+| `tests/` | Unit tests. |
+| `*.py` (root) | Thin wrappers. They keep the old commands working, for example `python3 run-experiments.py`. |
 
 ## Quick start
 
 ```sh
 python3 -m pip install -r requirements.txt
-python3 -m unittest discover -p "test_*.py"
+python3 -m unittest discover -s tests -t .
 ```
 
 The full data pipeline and the no-retraining reruns are in [docs/reproduce.md](docs/reproduce.md).

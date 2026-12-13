@@ -15,21 +15,21 @@ from trip flows with unsupervised learning. The result is a hypothesis about flo
 
 | Stage | What it does | File |
 | --- | --- | --- |
-| 1. Inputs | Last 24 h of arrivals and departures, calendar of the target hour, forecast weather of the target hour. | `flow_inputs.py` |
-| 2. Frozen LSTM | `B_prevision` seed 2 predicts expected arrivals and departures. Not retrained. | `frozen_flow_model.py` |
-| 3. Clusters | Mini-batch k-means (k = 4), fitted on the train split only, no labels. | `station_clusters.py` |
-| 4. Rules | Groups the clusters into three availability groups and gives the yes/no answer. | `availability_rules.py` |
-| 5. Verification | Count error, determinism, drift, stability, edge cases. | `verify_pipeline.py` |
-| 6. Charts | The 4 figures below. | `make-cluster-figures.py` |
+| 1. Inputs | Last 24 h of arrivals and departures, calendar of the target hour, forecast weather of the target hour. | `bixi_prediction/data/flow_inputs.py` |
+| 2. Frozen LSTM | `B_prevision` seed 2 predicts expected arrivals and departures. Not retrained. | `bixi_prediction/models/frozen.py` |
+| 3. Clusters | Mini-batch k-means (k = 4), fitted on the train split only, no labels. | `bixi_prediction/availability/clusters.py` |
+| 4. Rules | Groups the clusters into three availability groups and gives the yes/no answer. | `bixi_prediction/availability/rules.py` |
+| 5. Verification | Count error, determinism, drift, stability, edge cases. | `bixi_prediction/availability/verify.py` |
+| 6. Charts | The 4 figures below. | `bixi_prediction/reporting/cluster_figures.py` |
 
 ### Decisions
 
-- **LSTM checkpoint:** `results/lstm/modeles/B_prevision_graine2.pt` (SHA-256 `152f2348…3261`). Chosen by the lowest validation loss among `B_prevision` seeds, not by test results. `verify_pipeline.py` stops if the hash changes.
+- **LSTM checkpoint:** `results/lstm/modeles/B_prevision_graine2.pt` (SHA-256 `152f2348…3261`). Chosen by the lowest validation loss among `B_prevision` seeds, not by test results. `bixi_prediction/availability/verify.py` stops if the hash changes.
 - **Forecast weather:** the same simulated forecast errors as in `run-experiments.py` (seed 2). They are not archived forecasts.
 - **Cluster features (8):** predicted arrivals, predicted departures, predicted net flow, observed net flow of the last 3 h and 24 h, activity of the last 24 h, hour of day (sin, cos). Net flow = departures − arrivals. No actual flow of the target hour is used.
 - **Number of clusters:** k = 4. The silhouette score is about 0.2 for k = 4 to 10 and does not separate them, so k = 4 was kept for simplicity.
 
-### Rules (`availability_rules.py`)
+### Rules (`bixi_prediction/availability/rules.py`)
 
 Applied to each cluster center. `NET_THRESHOLD = 0.25` (signed-log units).
 

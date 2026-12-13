@@ -13,17 +13,18 @@ from datetime import date, datetime, timedelta, timezone
 from math import asin, cos, radians, sin, sqrt
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from bixi_prediction.paths import DATASETS
 
 
 TRIPS_FILE = (
-    Path(__file__).parent
-    / "datasets/DonneesOuvertes2025_010203040506070809101112_filtered_2025-05-01_2025-08-31.csv"
+    DATASETS
+    / "DonneesOuvertes2025_010203040506070809101112_filtered_2025-05-01_2025-08-31.csv"
 )
-OUTPUT_FILE = Path(__file__).parent / "datasets/bixi-stations-heures-mai-aout-2025.csv"
-WEATHER_FILE = Path(__file__).parent / "datasets/meteo-montreal-2025-05-01_2025-08-31.csv"
-WORKS_FILE = Path(__file__).parent / "datasets/entraves-travaux-en-cours_filtered_2025-05-01_2025-08-31.csv"
-METRO_FILE = Path(__file__).parent / "datasets/Incidents métro_filtered_2025-05-01_2025-08-31.csv"
-GTFS_FILE = Path(__file__).parent / "datasets/gtfs_stm.zip"
+OUTPUT_FILE = DATASETS / "bixi-stations-heures-mai-aout-2025.csv"
+WEATHER_FILE = DATASETS / "meteo-montreal-2025-05-01_2025-08-31.csv"
+WORKS_FILE = DATASETS / "entraves-travaux-en-cours_filtered_2025-05-01_2025-08-31.csv"
+METRO_FILE = DATASETS / "Incidents métro_filtered_2025-05-01_2025-08-31.csv"
+GTFS_FILE = DATASETS / "gtfs_stm.zip"
 MONTREAL = ZoneInfo("America/Montreal")
 # Jours fériés du Québec dans la période : Journée nationale des patriotes, Fête nationale, Fête du Canada.
 HOLIDAYS = {date(2025, 5, 19), date(2025, 6, 24), date(2025, 7, 1)}

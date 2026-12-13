@@ -16,19 +16,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
 
-from chart_style import use_poster_style
-from rnn_baseline import BixiRNN, RNNConfig
-from rnn_data import SplitData, load_split
-from rnn_experiments import (
+from bixi_prediction.paths import ROOT
+from bixi_prediction.reporting.style import use_poster_style
+from bixi_prediction.models.rnn import BixiRNN, RNNConfig
+from bixi_prediction.data.loading import SplitData, load_split
+from bixi_prediction.models.search import (
     configure_experiment_logging,
     load_experiment_results,
     predict_counts,
     select_window,
 )
-from rnn_metrics import count_metrics
+from bixi_prediction.models.metrics import count_metrics
 
 use_poster_style()  # larger fonts for every chart drawn by this module
 

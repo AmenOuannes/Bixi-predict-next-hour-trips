@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from rnn_metrics import count_metrics
+from bixi_prediction.models.metrics import count_metrics
 
 
 class CountMetricsTests(unittest.TestCase):

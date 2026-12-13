@@ -9,12 +9,11 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
 
-from rnn_baseline import RNNConfig
-from rnn_data import load_split
-from rnn_experiments import configure_experiment_logging, run_staged_search
+from bixi_prediction.paths import ROOT
+from bixi_prediction.models.rnn import RNNConfig
+from bixi_prediction.data.loading import load_split
+from bixi_prediction.models.search import configure_experiment_logging, run_staged_search
 
 
 def main() -> None:

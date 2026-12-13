@@ -1,6 +1,6 @@
 # Reproduce
 
-Use `python3 -m pip install -r requirements.txt` first. Run all commands from the repository root.
+Use `python3 -m pip install -r requirements.txt` first. The root scripts call the code in `bixi_prediction/`. Run all commands from the repository root.
 
 ## Route 1: view saved results (0 minutes)
 
@@ -9,7 +9,7 @@ Open [`results.md`](results.md). Charts are in `assets/`. Metrics are in `result
 ## Route 2: run the checks (about 1 minute, CPU)
 
 ```sh
-python3 -m unittest discover -p "test_*.py"
+python3 -m unittest discover -s tests -t .
 ```
 
 ## Route 3: rerun the saved models (no retraining)

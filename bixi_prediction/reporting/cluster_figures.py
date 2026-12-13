@@ -21,13 +21,13 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-from availability_rules import predict_availability
-from chart_style import use_poster_style
-from flow_inputs import load_hourly, split_inputs, windows
-from frozen_flow_model import load_frozen_model
-from station_clusters import CHUNK, MODEL_FILE, OUTPUT_DIR, cluster_features
+from bixi_prediction.paths import ROOT
+from bixi_prediction.availability.rules import predict_availability
+from bixi_prediction.reporting.style import use_poster_style
+from bixi_prediction.data.flow_inputs import load_hourly, split_inputs, windows
+from bixi_prediction.models.frozen import load_frozen_model
+from bixi_prediction.availability.clusters import CHUNK, MODEL_FILE, OUTPUT_DIR, cluster_features
 
-ROOT = Path(__file__).parent
 GROUP_ORDER = ("possibly_empty", "uncertain", "likely_available")
 GROUP_COLORS = {"possibly_empty": "#d1495b", "uncertain": "#b0b0b0", "likely_available": "#2a9d8f"}
 GROUP_LABELS = {"possibly_empty": "Possibly empty (no bike)", "uncertain": "Uncertain (yes, flagged)",

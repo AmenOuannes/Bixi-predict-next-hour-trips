@@ -23,7 +23,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from station_clusters import MODEL_FILE, OUTPUT_DIR, assign_clusters
+from bixi_prediction.availability.clusters import MODEL_FILE, OUTPUT_DIR, assign_clusters
 
 NET_THRESHOLD = 0.25  # signed-log units: about 0.28 trips of net flow
 NET_FEATURES = ("pred_flux_net", "flux_net_3h", "flux_net_24h")

@@ -16,7 +16,6 @@ Usage:
 """
 
 import argparse
-import importlib.util
 import json
 import re
 from pathlib import Path
@@ -30,22 +29,14 @@ import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
 
-from chart_style import PNG_DPI, use_poster_style
-from svg_chart_data import read_chart
+from bixi_prediction.paths import ASSETS, ROOT
+from bixi_prediction.reporting.style import PNG_DPI, use_poster_style
+from bixi_prediction.reporting.svg_data import read_chart
 
-ROOT = Path(__file__).parent
-ASSETS = ROOT / "assets"
 RF_DIR = ROOT / "results" / "random_forest"
 GROUPS = ("lstm", "rnn", "random-forest", "donnees")
 PERSISTENCE_COLOR = "0.55"
 TARGET_COLORS = {"Arrivals": "C0", "Departures": "C1"}
-
-
-def load_module(name, filename):
-    spec = importlib.util.spec_from_file_location(name, ROOT / filename)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def save(figure, path):
@@ -70,9 +61,9 @@ def value_labels(axis, bars, fmt, horizontal=False):
 # ---------------------------------------------------------------- LSTM
 
 def lstm_charts(out):
-    figures = load_module("make_figures", "make-figures.py")
+    from bixi_prediction.reporting import lstm_figures as figures
     import torch
-    from rnn_data import load_split
+    from bixi_prediction.data.loading import load_split
 
     results = ROOT / "results" / "lstm"
     data = pd.read_csv(results / "experiences.csv").drop_duplicates(["experience", "graine"], keep="last")
@@ -293,7 +284,7 @@ def random_forest_charts(out):
 # ---------------------------------------------------------------- dataset
 
 def dataset_charts(out):
-    visual = load_module("visualize_station_hour_data", "visualize-station-hour-data.py")
+    from bixi_prediction.reporting import data_charts as visual
     if not visual.DATA_FILE.exists():
         print("skipped the dataset charts (hourly CSV not found)")
         return

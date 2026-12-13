@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
+from bixi_prediction.paths import DATASETS
 
 
 PERIOD_START = datetime(2025, 5, 1, tzinfo=timezone.utc)
@@ -243,7 +244,7 @@ def main() -> None:
     )
     parser.add_argument(
         "directory", nargs="?", type=Path,
-        default=Path(__file__).parent / "datasets",
+        default=DATASETS,
         help="Dossier des données (défaut : ./datasets)",
     )
     parser.add_argument(

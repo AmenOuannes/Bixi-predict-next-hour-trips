@@ -19,10 +19,11 @@ from sklearn.cluster import MiniBatchKMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
-from flow_inputs import load_hourly, split_inputs, windows
-from frozen_flow_model import CONTEXT_NAMES, load_frozen_model
+from bixi_prediction.paths import RESULTS
+from bixi_prediction.data.flow_inputs import load_hourly, split_inputs, windows
+from bixi_prediction.models.frozen import CONTEXT_NAMES, load_frozen_model
 
-OUTPUT_DIR = Path(__file__).parent / "results" / "clusters"
+OUTPUT_DIR = RESULTS / "clusters"
 MODEL_FILE = OUTPUT_DIR / "station_clusters.joblib"
 PROFILE_FILE = OUTPUT_DIR / "profil_grappes.csv"
 CLUSTER_FEATURES = (
