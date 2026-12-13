@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">BIXI research route</title>
+  <desc id="d">Trip records become station-hour data and 24-hour windows. Three model lines (random forest, RNN, LSTM) lead to next-hour trip forecasts. A dotted branch from the LSTM leads to clusters and inferred availability signals.</desc>
+  <rect width="1100" height="440" rx="18" fill="#f7f9fb" stroke="#d0d7de"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1f2328">The BIXI research route</text>
+  <text x="40" y="78" font-size="15" fill="#57606a">From 8.46 M trips to next-hour forecasts, May–August 2025, Montréal</text>
+
+  <!-- main line -->
+  <path d="M70 180 H520" stroke="#6e7781" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- model tracks -->
+  <path d="M520 180 C580 180 580 120 640 120 H820 C880 120 880 180 940 180" stroke="#e8710a" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M520 180 H940" stroke="#1a73e8" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M520 180 C580 180 580 240 640 240 H820 C880 240 880 180 940 180" stroke="#188038" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- availability branch (dotted) -->
+  <path d="M700 240 V330 H920" stroke="#9334e6" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16" fill="none"/>
+
+  <!-- stops -->
+  <g fill="#fff" stroke="#1f2328" stroke-width="5">
+    <circle cx="70" cy="180" r="14"/><circle cx="290" cy="180" r="14"/><circle cx="520" cy="180" r="14"/>
+    <circle cx="700" cy="120" r="12"/><circle cx="700" cy="180" r="12"/><circle cx="700" cy="240" r="12"/>
+    <circle cx="940" cy="180" r="18"/>
+    <circle cx="700" cy="330" r="12" stroke="#9334e6"/><circle cx="940" cy="330" r="14" stroke="#9334e6" stroke-dasharray="4 3"/>
+  </g>
+
+  <g font-size="15" fill="#1f2328" text-anchor="middle">
+    <text x="70" y="140" font-weight="700">Trip records</text>
+    <text x="70" y="218" font-size="13" fill="#57606a">8.46 M trips</text>
+    <text x="290" y="140" font-weight="700">Station-hours</text>
+    <text x="290" y="218" font-size="13" fill="#57606a">1,169 stations</text>
+    <text x="290" y="236" font-size="13" fill="#57606a">+ weather, works, metro</text>
+    <text x="520" y="140" font-weight="700">24 h windows</text>
+    <text x="520" y="218" font-size="13" fill="#57606a">70 / 15 / 15 split</text>
+    <text x="520" y="236" font-size="13" fill="#57606a">by time</text>
+    <text x="940" y="226" font-weight="700">Next-hour trips</text>
+    <text x="940" y="244" font-size="13" fill="#57606a">arrivals and departures</text>
+  </g>
+  <g font-size="15" font-weight="700">
+    <text x="728" y="104" fill="#e8710a">Random Forest</text>
+    <text x="728" y="164" fill="#1a73e8">Vanilla RNN</text>
+    <text x="728" y="268" fill="#188038">LSTM + forecast weather</text>
+  </g>
+  <g font-size="15">
+    <text x="676" y="320" fill="#9334e6" font-weight="700" text-anchor="end">k-means, k = 4</text>
+    <text x="676" y="340" fill="#57606a" font-size="13" text-anchor="end">on LSTM output</text>
+    <text x="940" y="368" fill="#9334e6" font-weight="700" text-anchor="middle">Availability signal</text>
+    <text x="940" y="386" fill="#57606a" font-size="13" text-anchor="middle">inferred, not observed</text>
+  </g>
+
+  <text x="40" y="420" font-size="13" fill="#57606a">Solid lines are measured against real trip counts. The dotted line has no bike-count ground truth.</text>
+</svg>
