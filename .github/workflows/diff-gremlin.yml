@@ -1,0 +1,29 @@
+name: Diff Gremlin
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: diff-gremlin-${{ github.event.comment.id }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: >-
+      github.event.issue.pull_request != null
+      && startsWith(github.event.comment.body, '@diff-gremlin review')
+      && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # Pinned to a commit SHA. No checkout: PR code is never fetched or run.
+      - uses: AmenOuannes/diff-gremlin-github-bot@f5429c8c732a75adc9eb0ba0ead1fe7950808775
+        with:
+          github-token: ${{ github.token }}
+          allowed-users: ${{ vars.DIFF_GREMLIN_ALLOWED_USERS }}
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
