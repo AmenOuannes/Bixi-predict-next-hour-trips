@@ -22,7 +22,7 @@ jobs:
       pull-requests: write
     steps:
       # Pinned to a commit SHA. No checkout: PR code is never fetched or run.
-      - uses: AmenOuannes/diff-gremlin-github-bot@f5429c8c732a75adc9eb0ba0ead1fe7950808775
+      - uses: AmenOuannes/diff-gremlin-github-bot@f7e8d0fc9674e09ec20f165612425ffecb1c71c5
         with:
           github-token: ${{ github.token }}
           allowed-users: ${{ vars.DIFF_GREMLIN_ALLOWED_USERS }}
